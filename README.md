@@ -59,3 +59,21 @@ The provenance archive documents the original acquisition and processing context
 Repository candidate for release v1.0.0. The public URL, software license and downloader version must be confirmed before release. Do not publish raw provider data. Historical packages retain their original code and documentation; no full Monte Carlo rerun is claimed.
 
 For historical scripts expecting ZIP inputs, run `python3 pack_legacy.py` and use `legacy_zips/`. These reconstructed ZIPs have new archive hashes. Package contents retain their original paths.
+
+
+## Licensing
+
+Original source code and executable scripts are licensed
+under the BSD 3-Clause License (see LICENSE-CODE).
+
+Original documentation and redistributable scientific
+results are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0)
+(see LICENSE-CONTENT).
+
+Third-party materials remain subject to their respective
+license terms. Original financial market data are not
+distributed and are not covered by these licenses.
+
+The software was developed by Filippo Gandino with
+AI-assisted programming using ChatGPT.

@@ -8,3 +8,5 @@ authors:
   - family-names: Ferrero
     given-names: Renato
 version: 1.0.0
+repository-code: "https://github.com/filippogandino/interlaced-whittle"
+license: BSD-3-Clause
