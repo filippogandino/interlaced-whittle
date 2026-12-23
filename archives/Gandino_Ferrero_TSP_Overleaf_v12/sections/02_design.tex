@@ -1,0 +1,20 @@
+\section{Estimand and spectral design}\label{sec:II}
+Let a window $i$ select one channel $a_i$ on $N$ consecutive times starting at $s_i=\lfloor N\tau_i\rfloor$. Use a fixed finite collection of windows and channels, with fixed real starts $\tau_i$ on the rescaled time axis. Write
+\[\unmath{
+ D_i(k)=N^{-1/2}\sum_{t=0}^{N-1} X_{a_i,s_i+t}e^{-2\pi\iim kt/N},
+ \\ I_i(k)=|D_i(k)|^2 .
+}\]
+Fix $0<\nu<1/2$. For parity $p\in\{0,1\}$ use $B_p=\{5\le k\le K_N:\ k\equiv p\bmod 2\}$ with $K_N/N\to \nu$ and $m_p=|B_p|$. For example, $K_N=\lceil N/5\rceil$ gives $\nu=0.2$ and bins 5--2000 at $N=9999$. The ordinates are positive almost surely under the models below (Section~\ref{sec:VIII}). Define
+\[\unmath{
+ x(u)=\big(-2\log(2\sin\pi u),\,4\sin^2\pi u\big)\T,\\
+ z_{pk}=x(k/N)-\bar x_p,\quad G_p=m_p^{-1}\sum_{B_p}z_{pk}z_{pk}\T ,
+}\]
+where the bar averages over $B_p$. The fitted log spectrum is an intercept plus $x\T\beta$ with $\beta=(d,q)\T$. Profiling the scale gives
+\begin{equation}\label{fit}\fitmath{
+ \widehat\beta_{ip}=\arg\min_{\beta\in\R^2}
+ \log\left[m_p^{-1}\sum_{B_p} I_i(k)\exp(-z_{pk}\T\beta)\right],
+ \\ \widehat H_{ip}=\tfrac12+e_1\T\widehat\beta_{ip}.
+}\end{equation}
+Here $e_1=(1,0)\T$. With positive ordinates and a full-rank centered design, the Hessian is a positive definite weighted covariance. The origin lies inside the convex hull of the centered rows, so the criterion is coercive. The minimizer is unique. Standardizing the columns and transforming back gives the same estimator.
+
+\subt{Target.} The spectral parameter $H=1/2+d$ can differ from the partial-sum exponent after nonlinear filtering. With constant memory, latent correlation is undefined. We study the observable correlation of fitted trajectories.

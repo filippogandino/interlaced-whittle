@@ -1,0 +1,61 @@
+\section{Proof of the parity projection}\label{sec:IV}
+\subt{Reduction to a score.}
+Let $G=\Var[x(U)]$ for $U$ uniform on $(0,\nu)$. This matrix is positive definite since the two functions and the constant are linearly independent. Logarithmic powers are integrable at zero. Riemann sums, with the first $\epsilon N$ terms bounded by the corresponding integrals of $1+|\log u|^r$, give $G_p\to G$ and bounded averages of any fixed power of $\norm{z_{pk}}$. In particular $\max_k|w_{pk}|=O(\log N/\sqrt N)$.
+
+The following argument also applies to the models below. For true parameter $\beta_0$, take $J_k=I_i(k)e^{-x(k/N)\T\beta_0}/v$ with a frequency-independent reference scale $v>0$. Write $m=m_p$, $z_k=z_{pk}$. Suppose
+\begin{equation}\label{conditions}\fitmath{\begin{aligned}
+ m^{-1}\sum z_k J_k&=O_P(m^{-1/2}),\\
+ m^{-1}\sum z_k z_k\T J_k&=G+o_P(1),\\
+ m^{-1}\sum \norm{z_k}^3 J_k&=O_P(1).
+\end{aligned}}\end{equation}
+Minimizing the argument of the log in (\ref{fit}) at $\beta_0+h$ amounts to minimizing the average of $J_k e^{-z_k\T h}$. On $\norm h\le A/\sqrt m$, the Hessian differs from its value at zero by $O_P(A/\sqrt m)$ for fixed $A$, by the third bound in (\ref{conditions}). Indeed, the change in operator norm is at most
+\[
+ \norm h e^{\norm h\max_k\norm{z_k}} m^{-1}\sum_k\norm{z_k}^3J_k,
+\]
+and the exponential is uniformly $1+o(1)$ as $\max_k\norm{z_k}=O(\log N)$. Its quadratic term dominates the linear term on the boundary with probability arbitrarily close to one for sufficiently large $A$. Convexity and the integrated gradient equation give
+\begin{equation}\label{lin}\fitmath{
+ \frac{\widehat H_{ip}-H_i}{\sigma_p}
+ =\sum_{B_p} w_{pk}(J_k-1)+o_P(1)=S_{ip}+o_P(1),
+ \\ H_i=\tfrac12+e_1\T\beta_0 .
+}\end{equation}
+This proof allows order-one fluctuations in individual periodogram ordinates.
+
+\subt{Gaussian quadratic forms.}
+For Theorem~\ref{profile} choose $\beta_0=0$ and $v=v_{i,N}$, the exact deterministic mean of the window variances. Then $\E J_k=1$. For real weights $l_k$ on the selected bins, the time-domain matrix of $\sum l_k I_i(k)$ is
+\begin{equation}\label{kernel}\fitmath{
+ K_l(s,t)=N^{-1}\sum_k l_k\cos(2\pi k(s-t)/N).
+}\end{equation}
+Its eigenvalues at $\pm k$ are $l_k/2$, the rest zero. Thus $\norm{K_l}_F^2=\sum l_k^2/2$. Bounded input covariance in operator norm gives $\Var(\sum l_k J_k)\le C_0\sum l_k^2$ by the Gaussian fourth moment formula. This proves the first two bounds of (\ref{conditions}) and Markov's inequality proves the third.
+
+For any fixed linear combination of scores, embed the matrices in the full channel and time array and multiply on both sides by the positive semidefinite covariance square root, which also exists for singular laws, including $\rho=\pm1$. The resulting symmetric matrix has bounded Frobenius norm and operator norm $O(\log N/\sqrt N)$. Its centered form has law $\sum_j\lambda_j(g_j^2-1)$ for independent standard normal $g_j$. Since $\sum_j|\lambda_j|^3\le\max_j|\lambda_j|\sum_j\lambda_j^2=o(1)$, the scalar limit is Gaussian whenever the variance converges, including the zero-variance case. It remains to calculate those variances.
+
+
+\subt{Finite-window identity.}
+Let $f_{ij,N}(t)$ be the exact discrete version of $f_{ij}$ with $s_i,s_j$, $v_{i,N},v_{j,N}$ and the overlap indicator for sample $s_i+t$. Put
+\[\unmath{
+ F_N(r)=N^{-1}\sum_{t=0}^{N-1} f_{ij,N}(t)e^{-2\pi\iim rt/N}.
+}\]
+The cross moments of $D_i(k)$ with $\overline{D_j(l)}$ and with $D_j(l)$, after dividing by $\sqrt{v_{i,N}v_{j,N}}$, equal $F_N(k-l)$ and $F_N(k+l)$ up to complex phases of modulus one. Pairing the four Gaussian factors gives the exact identity
+\begin{equation}\label{finite}\fitmath{
+ \Cov(S_{ip},S_{jq})=\sum_{k,l} w_{pk} w_{ql}\\
+ \hspace{3em}\times\left\{|F_N(k-l)|^2+|F_N(k+l)|^2\right\}.
+}\end{equation}
+The second term accounts for the unconjugated cross moment of real-input transforms. In a common white window $F_N$ is supported at zero, so disjoint parity sets give independent Gaussian Fourier blocks and hence independent fits at finite $N$. More generally, for even $N$ and a discrete profile invariant under a circular $N/2$ shift, $F_N$ vanishes at every odd index. Both $k-l$ and $k+l$ are odd across grids. All real cross-covariances between the two Gaussian blocks therefore vanish, giving exact independence. For odd $N$ the limiting argument below avoids assigning a parity to a residue class modulo $N$.
+
+\subt{Passage to the limit.}
+Index the discrete Fourier coefficients by signed representatives $-\lfloor(N-1)/2\rfloor,\ldots,\lfloor N/2\rfloor$ modulo $N$. Fix an integer $r$. Then $\sum_{k-l\equiv r\bmod N} w_{pk}w_{ql}$ tends to $\ind\{r\equiv p-q\bmod 2\}$. Indeed, on any interior band $[\epsilon,\nu-\epsilon]$ the rescaled weights $\sqrt{m_p}w_{pk}$ converge uniformly on their grid to
+\[\unmath{
+ \phi(u)=\frac{e_1\T G^{-1}(x(u)-\E x(U))}{\sqrt{(G^{-1})_{11}}},\\
+ \E \phi(U)=0,\quad \E \phi(U)^2=1 .
+}\]
+For fixed $r$ the difference cannot wrap modulo $N$ for large $N$. A fixed shift preserves this limit on compatible grids. For such a shift the interior contraction is a Riemann sum for $\nu^{-1}\int_\epsilon^{\nu-\epsilon}\phi^2(u)\dd u$ since $m_p/m_q\to1$. On incompatible grids the contraction is eventually zero. The discarded squared norms tend to zero as $\epsilon\downarrow0$. At fixed $r$ the contraction for $k+l\equiv r$ tends to zero, since $2K_N<N+r$ eventually. Only $k+l=r$ can contribute, with no pairs for $r<10$ and at most $r-9$ otherwise. Both contractions are bounded by one by Cauchy--Schwarz.
+
+For fixed $r$, $F_N(r)\to\widehat f(r)$. Discrete Parseval gives
+\[\unmath{
+ \sum_{r\bmod N}|F_N(r)|^2=N^{-1}\sum_t |f_{ij,N}(t)|^2
+ \\ \longrightarrow \norm f_2^2=\sum_{r\in\mathbb Z}|\widehat f(r)|^2 .
+}\]
+Consequently the tail energy outside any growing symmetric frequency range vanishes. Taking the finite core first and then enlarging it proves the series in (\ref{proj}), even for odd $N$. The translation $T$ multiplies the $r$th coefficient by $(-1)^r$. This proves the second equality and completes the joint convergence by the scalar argument above. \hfill$\square$
+
+\subt{Conditional common signs.}
+For fixed paired observations randomized by independent common signs per time, the fourth cumulant adds $-2N^{-2}\sum_t f_{ij,N}(t)^2$ to each ordinate covariance, with the empirical product replacing $C_{a_i a_j}$. Both weight sums vanish, so this term cancels in (\ref{finite}). This finite identity alone gives no Gaussian limit for arbitrary fixed paths.

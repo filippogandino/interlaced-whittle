@@ -1,0 +1,24 @@
+\section{Stationary fractional spectra}\label{sec:VI}
+\begin{thm}[Reduction to the driving noise]\label{fraction}
+Let the driver be a two-sided sequence of independent centered Gaussian vectors with unit marginal variances and constant correlation matrix. Apply to each channel $a$ the real even transfer function
+\[\unmath{
+ A_a(u)=(2|\sin\pi u|)^{-d_a}\exp\{2q_a\sin^2\pi u\},
+ \\ |d_a|<1/2,\quad |q_a|<\infty .
+}\]
+The filter is defined in mean square by its Fourier coefficients. For the resulting stationary processes, the vector $(\widehat H_{ip}-1/2-d_{a_i})/\sigma_p$ has the Gaussian limit (\ref{overlap}) with the driver correlations. The transfer functions are nonnegative and have zero phase. Marginal spectra alone would leave the cross-channel phase unspecified. The same rolling conclusion holds for fixed starts spaced by $\delta>0$.
+\end{thm}
+\begin{IEEEproof}
+Suppress the channel. The spectral density is $A^2=\exp(x\T\beta_0)$ in cycles per sample. Couple the normalized transform to the transform $W_k$ of the actual driver on the same window,
+\[\unmath{
+ D_i(k)/A(v)=W_k+R_k,\qquad v=k/N .
+}\]
+For $F_N^*(y)=N^{-1}|\sum_{t=0}^{N-1}e^{2\pi\iim ty}|^2$, Parseval for the filter coefficients yields
+\[\unmath{
+ \E |R_k|^2=\int_{-1/2}^{1/2} |A(u)/A(v)-1|^2 F_N^*(u-v)\dd u\le C/k .
+}\]
+The constants may depend on the fixed $d_a,q_a$ and need not be uniform near $|d_a|=1/2$. Put $r=\operatorname{dist}(u-v,\mathbb Z)$. The geometric sum bounds $F_N^*$ by $C\min(N,1/(Nr^2))$. For $r\le v/2$, the log derivative away from the pole gives $|A(u)/A(v)-1|\le Cr/v$. The integral there is $O(1/(Nv))$. On $|u|<v/2$ use $F_N^*\le C/(Nv^2)$ and integrate $C[1+(v/|u|)^{2|d|}]$. On the remainder use $C[1+(r/v)^{2|d|}]$ and integrate against $C/(Nr^2)$. The first power bound handles the pole for $d>0$, the second handles growth away from zero for $d<0$. Both give the same order since $2|d|<1$. Replacing the integrand's squared difference by $|(A(u)/A(v))^2-1|$ gives $C\log(2k)/k$ due to the linear near-field bound. This controls $|\E J_k-1|$ for $J_k=|W_k+R_k|^2$.
+
+For any weights $\max|l_k|=O(\log^c N/\sqrt N)$ with fixed $c\ge0$, the pure residual term has expected absolute value at most $C\max|l_k|\log N$. Since $2\Re\E[\overline W_k R_k]=\E J_k-1-\E|R_k|^2$, the mixed term $2\sum l_k\Re(\overline W_k R_k)$ has mean $O(\max|l_k|\log^2 N)$ by the preceding bounds. Its centered variance is $O(\max|l_k|^2\log N)$. Indeed, represent the real and imaginary parts as linear maps $B,D$ of the same real white sequence for $W,R$, respectively. Then $\norm B_{\op}\le1$, $\norm D_F^2=O(\log N)$ and the mixed matrix $B\T\operatorname{diag}(l,l)D$ has squared Frobenius norm at most $\max|l_k|^2\norm D_F^2$. Symmetrizing and applying Gaussian pairing proves the claim, also by finite truncation of the maps.
+
+Thus replacing $J_k$ by $|W_k|^2$ costs $o_P(1)$ for the normalized scores and the Hessian averages. The third bound in (\ref{conditions}) follows from bounded means. Apply (\ref{lin}) jointly over the finite collection and then Theorem~\ref{profile}.
+\end{IEEEproof}

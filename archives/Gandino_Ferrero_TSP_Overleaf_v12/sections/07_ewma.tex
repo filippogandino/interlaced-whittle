@@ -1,0 +1,73 @@
+\section{Causal normalization at fixed gain}\label{sec:VII}
+Return to independent Gaussian vectors $\epsilon_t$ with standard margins and constant correlation matrix $(\rho_{ab})$. Assume $X_{a,t}=\sqrt{v_a(t/N)}\,\epsilon_{a,t}$ with deterministic Lipschitz variances on $\R$, uniformly bounded above and away from zero. For $0<\alpha<1$ define the causal history and normalized series by
+\[\unmath{
+ V_{a,t}=\alpha\sum_{j\ge1}(1-\alpha)^{j-1} X_{a,t-j}^2,\\
+ Y_{a,t}=X_{a,t}/\sqrt{V_{a,t}} .
+}\]
+Applying this filter to $\epsilon$ gives stationary residuals $R_{a,t}$. Write $r_{a,t}=R_{a,t}/\sqrt{\E R_{a,t}^2}$. Put
+\[\unmath{\begin{aligned}
+ A_t^{ab}&=r_{a,t}r_{b,t},\quad \mu_{ab}=\E A_t^{ab},\\
+ \gamma_{ab}(h)&=\Cov(A_0^{ab},A_h^{ab}),\\
+ B_h&=\sqrt{\nu/2}\,\E[\phi(U)\cos(2\pi hU)],\\
+ D_{ab}&=4\sum_{h\ge1} B_h^2\gamma_{ab}(h).
+\end{aligned}}\]
+Even extension of $\phi$ on $[-\nu,\nu]$ and zero extension elsewhere on the unit circle give $4\sum_{h\ge1} B_h^2=1/2$ by Parseval. The constant term vanishes by centering.
+
+\begin{thm}[Fixed-gain correction]\label{fixed}
+For (\ref{fit}) applied to $Y$ with fixed $\alpha$, the vector $(\widehat H_{ip}-1/2)/\sigma_p$ converges to a centered Gaussian vector with entries of its covariance matrix given by
+\begin{equation}\label{gain}\fitmath{
+ \boxed{\quad \mu_{ab}^2 K_{pq}(u)+L D_{ab}\quad}
+ \\ (a=a_i,\ b=a_j,\ u=|\tau_i-\tau_j|).
+}\end{equation}
+\end{thm}
+In coincident windows the crossed entry is $D_{ab}$. The diagonal variance is $1+D_{aa}$. For a given pair and displacement the same-parity entry minus the opposite-parity entry equals $\mu_{ab}^2(1-2u)_+$. This cancellation concerns covariances. For each channel $\gamma_{aa}(h)\ge-1$ since $r_{a,t}^2\ge0$, so $D_{aa}\ge-1/2$. Half the variance of a same-channel, same-parity difference at $u>0$ is $(1-L)(1+D_{aa})+K_{\ne}(u)>0$. Thus the Pearson mapping of Section~\ref{sec:V} also applies with (\ref{gain}).
+
+\subt{Proof, step 1. Moment and dependence bounds.}
+All positive moments of $R$ exist. For inverse moment order $s$, fix $k>2s$. The first $k$ terms bound each variance history truncated at $m\ge k$ below by a fixed positive multiple of $\chi_k^2$. The omitted tail has every fixed $L^s$ norm of order $(1-\alpha)^m$. The identity for the difference of inverse square roots and H\"older's inequality give the same order of approximation in every fixed $L^s$ for $r$ and $A$ by functions of innovations at times $t-m,\ldots,t$. Truncating at $\lfloor h/2\rfloor$ shows $\gamma_{ab}(h)$ decays geometrically. In particular the mean of $r_{a,t}^2$ over a window converges in probability to one.
+
+
+\subt{Step 2. Reduction and score covariance.}
+Lipschitz continuity bounds the $L^s$ distance between $V_{a,t}/v_a(t/N)$ and the stationary innovation history by $C_s\sum_j\alpha(1-\alpha)^{j-1}j/N=O(N^{-1})$. The inverse moment argument gives $Y_{a,t}/\sqrt{\E R_{a,t}^2}-r_{a,t}=O_{L^s}(N^{-1})$ uniformly in $t$. The common rescaling leaves (\ref{fit}) unchanged.
+
+Introduce fresh independent signs $\xi_t$ shared across channels. Multiplying the innovations at each time by $\xi_t$ preserves the joint law, including all histories, since the histories use only squares. For any symmetric zero-diagonal matrix $K$ on one window and two coupled sequences $y,r$ before the sign multiplication, the mean squared change of the signed form is
+\begin{equation}\label{sign}\fitmath{
+ 4\sum_{s<t} K(s,t)^2\,\E |y_s y_t-r_s r_t|^2 .
+}\end{equation}
+Every score matrix (\ref{kernel}) with $l=w_p$ has zero diagonal and bounded Frobenius norm. Hence the replacement above costs $o_P(1)$. For the Hessian averages the off-diagonal Frobenius norm is $O(N^{-1/2})$, and the diagonal part is the weight sum times the sample mean square. Thus (\ref{conditions}) follows from the sign identity, bounded fourth moments, the mean-square law of large numbers and bounded expected periodogram ordinates. The latter follows since distinct times are uncorrelated by the sign symmetry.
+
+Let $k_{p,N}(h)=N^{-1}\sum_k w_{pk}\cos(2\pi kh/N)$ and $n$ be the number of shared times. Pairing identical unordered time pairs under the signs yields the exact stationary score covariance
+\begin{equation}\label{fixedexact}\fitmath{
+ 4\sum_{h=1}^{n-1}(n-h)k_{p,N}(h)k_{q,N}(h)
+ \{\mu_{ab}^2+\gamma_{ab}(h)\}.
+}\end{equation}
+The constant part equals the Gaussian score contraction for white inputs of correlation $\mu_{ab}$, because the matrices have zero diagonals. It tends to $\mu_{ab}^2 K_{pq}(u)$. For fixed $h$, $\sqrt N k_{p,N}(h)\to B_h$ by the same Riemann sums as in Section~\ref{sec:IV}, independently of parity. Cauchy--Schwarz gives $\sqrt N|k_{p,N}(h)|\le\sqrt{m_p/N}$. Since $n/N\to L$, summability gives the second term of (\ref{gain}).
+
+\subt{Lag-one cancellation.}
+The second regressor is $x_2(u)=2-2\cos(2\pi u)$. The identities $\sum w_{pk}=0$ and $\sum w_{pk}z_{pk}\T=e_1\T/\sigma_p$ give $k_{p,N}(1)=0$ exactly. Thus $B_1=0$ and the correction starts at $h=2$. The cancellation concerns the linear score at a single lag. A fixed autoregression can still affect other lags and the nonlinear fit.
+
+\subt{Step 3. Concentration of the conditional covariance.}
+Condition on all residuals before multiplying by signs. In (\ref{fixedexact}) replace $(n-h)\E[A_0^{ab}A_h^{ab}]$ by the sum of $A_s^{ab}A_{s+h}^{ab}$ over the shared pairs. In this random sum the absolute coefficients have total mass $O(1)$ and mass $O(N^{-1})$ incident on any given time. Both bounds follow by Cauchy--Schwarz because each row of a score matrix has squared norm $1/(2N)$. Replacing $A$ by its $m$-lag truncation costs $O((1-\alpha)^m)$ in $L^2$, uniformly in $N$. With $m$ fixed, two products are independent unless some endpoints are within $m$ samples. The total coefficient mass of such neighbors for each pair is $O((m+1)/N)$. Uniform fourth moments then bound the variance by $O((m+1)/N)$. Taking $N$ first and then $m$ proves concentration.
+
+
+\subt{Step 4. Gaussian limit.}
+A fixed linear combination of signed scores has conditional form $\xi\T Q\xi$ on the union of times. Each summand of $Q$ is a score matrix multiplied on both sides by the diagonal residual matrix of its channel and embedded by zero padding. Its diagonal is zero. By the moment bounds and a union bound, $\max_{a,t}|r_{a,t}|=O_P(N^\eta)$ on this union for every $\eta>0$. Thus $\norm Q_{\op}=o_P(1)$ by choosing $\eta<1/4$. Step 3 gives convergence of $2\norm Q_F^2$, the conditional variance, to the stated quadratic combination of (\ref{gain}).
+
+For completeness replace the signs successively by independent standard normals in the conditional characteristic function at frequency $t_0$. Holding the other entries fixed, the form is affine in the replaced entry with slope $2\sum_{j\ne i}Q_{ij}\xi_j$, where the other entries may now be mixed. The first two Taylor terms match. The fourth moment of the slope is at most $48(\sum_j Q_{ij}^2)^2$ by independence and $48=2^4\cdot3$. The total third-order error is bounded by
+\[\unmath{
+ C_{t_0}\sum_i\left(\sum_j Q_{ij}^2\right)^{3/2}
+ \le C_{t_0}\norm Q_{\op}\norm Q_F^2=o_P(1).
+}\]
+For the resulting Gaussian form the conditional trace is zero. Its sum of absolute cubed eigenvalues is at most $\norm Q_{\op}\norm Q_F^2=o_P(1)$. Along a further almost surely converging subsequence of any subsequence, the diagonalization argument in Section~\ref{sec:IV} applies conditionally. Hence the conditional characteristic function converges in probability to the deterministic Gaussian limit, also for zero limiting variance. Bounded characteristic functions allow removal of the conditioning. Equation~(\ref{lin}) now proves Theorem~\ref{fixed}. \hfill$\square$
+
+\begin{cor}[Shrinking gain]\label{shrinking}
+If $\alpha=\alpha_N\to0$ and $N\alpha_N\to\infty$ in the same model, the limit for the normalized data is (\ref{overlap}) with the original innovation correlations.
+\end{cor}
+\begin{IEEEproof}
+Independence gives $\Var V_{a,t}=O(\alpha_N)$ from the sum of squared weights. The Lipschitz bias is $O((N\alpha_N)^{-1})$. Hence
+\[\unmath{
+ \sup_t \E\{V_{a,t}-v_a(t/N)\}^2
+ =O\big(\alpha_N+(N\alpha_N)^{-2}\big).
+}\]
+For $m=\lfloor1/\alpha_N\rfloor$, the first $m$ weights are bounded below by $c/m$ for all large $N$. The inverse moments of $\chi_m^2/m$ are uniformly bounded for each fixed order as $m\to\infty$. Uniform integrability then gives $\sup_t\norm{Y_{a,t}-\epsilon_{a,t}}_{L^4}\to0$. Apply (\ref{sign}) to the oracle innovations and $Y$, and use the same diagonal argument as in step 2. This proves score equivalence and (\ref{conditions}) without interchanging fixed-gain and large-window limits.
+\end{IEEEproof}
+For coincident windows, shrinking gain removes a strictly positive crossed limit precisely when the original $f$ differs from its half-shift in $L^2$. At fixed gain the sign and size of $D_{ab}$ must be evaluated. Even perfect scale removal leaves the overlap effect at nonzero displacement.

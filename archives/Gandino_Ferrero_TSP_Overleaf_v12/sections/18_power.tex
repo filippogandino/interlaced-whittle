@@ -1,0 +1,85 @@
+\section{Power of the crossed correlation}\label{sec:XVIII}
+Take the Gaussian experiment of Theorem~\ref{local} at fixed $M\ge3$ starts, then vary $M$ only within this experiment. Let $\delta>0$ be the relative stride. Use the centering matrix $P$ and Pearson functional $r$ of Section~V. The subscripts $e,o$ denote even and odd bins. For direction $\sg=\pm1$ (concordance or discordance) the input orders are $\Delta b(t)$ and $\sg\Delta b(t)$, with $|b|\le1$ and $\sqrt N\Delta$ fixed. A random profile is independent of the noise. Write
+\[\begin{gathered}
+ g_i=\int_{i\delta}^{i\delta+1}b(t)\dd t,\quad 0\le i<M,\quad
+ A=\kappa_{\alpha,\nu}\sqrt N\Delta/s .
+\end{gathered}\]
+By Section~VII, adjacent Gaussian differences have positive variance. Hence the Pearson map is continuous almost surely. In white reference units the trajectories obey
+\[\begin{gathered}
+ (X_e,X_o,Y_e,Y_o)=Z+A(1,1,\sg,\sg)\otimes g,\\
+ R=\tfrac12\{r(X_e,Y_o)+r(X_o,Y_e)\}.
+\end{gathered}\]
+Use $\mu=\mu_{12}$, $C=D_{11}=D_{22}$ and $D=D_{12}$ from (9). For $j=(a,b')\in\{-1,1\}^2$ put $p_j=ab'$ and $u_j=(1,b',a,ab')\T/2$. Channel and parity exchanges commute. Their common eigenvectors $u_j$ diagonalize the covariance, giving independent Gaussian projections $Z_j$ of $Z$ with
+\[\begin{gathered}
+ (K_j)_{il}=w_j(1-q_j|i-l|\delta)_+,\quad q_j=(3-b')/2,\\
+ w_j=1+a\mu^2+(1+b')(C+aD).
+\end{gathered}\]
+Here $w_j$ denotes mode variance. The sum and difference of the two parity kernels give the two triangular kernels above. Assume $w_j>0$ for every mode. Each mode admits the representation
+\[\begin{gathered}
+ Z_{j,i}=\sqrt{q_jw_j}\{B_j(i\delta+1/q_j)-B_j(i\delta)\}
+\end{gathered}\]
+where the $B_j$ are independent standard Brownian motions. Linear independence of the shifted indicators follows by examining their leftmost nonzero interval successively. Thus each $K_j$ is positive definite. Only mode $j_*=(\sg,1)$ is shifted under the alternative, by $2Ag$.
+
+\begin{thm}[Power and calibration]\label{finite}
+Let $F_0$ be the null CDF of $\sg R$. With $n$ i.i.d.\ null draws independent of the test record and $0<\alpha_0<1$, a one-sided rank test at level $\alpha_0$ rejects if at most $k-1$ draws are at least as large as the observed signed statistic, where $k=\lfloor\alpha_0(n+1)\rfloor\ge1$. Its power in the limiting experiment equals
+\[\begin{gathered}
+ \pi_n(A,g)=\E_A\left[
+ \sum_{\ell=0}^{k-1}\binom{n}{\ell}
+ (1-F_0(\sg R))^\ell F_0(\sg R)^{n-\ell}
+ \right].
+\end{gathered}\]
+The null rejection rate is $k/(n+1)$. For $n=199$ and $\alpha_0=0.05$, the critical value is the 190th smallest calibration value.
+\end{thm}
+\begin{IEEEproof}
+The Gaussian law has a density. Conditional on three trajectories, one Pearson term depends on a nondegenerate Gaussian vector in a centered subspace of dimension at least two. Each fixed correlation level occupies zero volume. Thus ties have probability zero. The number of exceedances conditional on the test statistic is binomial. Exchangeable ranks give the null rate. Joint convergence of finitely many independent copies and absence of ties also justify transfer of the rank decision under Theorem~\ref{local}.
+\end{IEEEproof}
+
+\subt{Fixed grid.}
+Write $f$ for the bounded conditional rejection probability in Theorem~\ref{finite} evaluated on the null vectors. With $h=Pg$, define $U=2h\T K_{j_*}^{-1}Z_{j_*}$ and $J=4h\T K_{j_*}^{-1}h$. Adding a constant to any trajectory leaves $R$ unchanged, so the Gaussian likelihood ratio for the centered shift gives
+\[\begin{gathered}
+ \pi_n(A,g)=\E_0[f\exp(AU-A^2J/2)]
+ \\ =\frac{k}{n+1}+\frac{A^2}{2}\E_0[f(U^2-J)]+O(A^4).
+\end{gathered}\]
+Sign symmetry removes odd terms. Gaussian exponential moments control the remainder for fixed grid and $g$. If $Pg=0$, as for a balanced square wave of period one window, every $A$ gives the null law.
+
+\begin{thm}[Long records in the limiting experiment]\label{long}
+Fix $\delta>0$ and let $M\to\infty$. Put $v=1+C$, $r_0=D/v$ and
+\[\begin{gathered}
+ V_\delta=\frac{1}{8v^2}\sum_j(p_j-r_0)^2w_j^2
+ L_j,\\ L_j=1+2\sum_{\ell\ge1}(1-q_j\ell\delta)_+^2.
+\end{gathered}\]
+For bounded profiles with $\norm{Pg}^2/M\to e$ and $A=A_M$ such that $\sqrt M A_M^2\to\lambda<\infty$,
+\[\begin{gathered}
+ \sqrt M\,\sg(R-r_0)\ \Longrightarrow\
+ \mathcal N\!\left(\lambda e(1-\sg r_0)/v,\ V_\delta\right).
+\end{gathered}\]
+This holds conditionally for deterministic profile sequences, and by convergence in probability of their energy to a constant for independent random profiles.
+\end{thm}
+\begin{IEEEproof}
+Under the null all second-moment averages differ from their expectations by $O_P(M^{-1/2})$ by finite dependence. Sample mean products cost $O_P(M^{-1})$. Taylor expansion of both Pearson ratios about variances $v$ and crossed covariance $D$ gives the leading term of $R-r_0$,
+\[\begin{gathered}
+ \frac{1}{4Mv}\sum_j(p_j-r_0)\sum_{i=0}^{M-1}(Z_{j,i}^2-w_j).
+\end{gathered}\]
+The quadratic contrast follows by diagonalizing the symmetric exchange of both channel and parity. Gaussian pairing gives the displayed variance in the limit. To check normality, diagonalize each $K_j$. Its eigenvalues are uniformly bounded by its absolute row sum for fixed $\delta$. After scaling by $\sqrt M$, every centered chi-square coefficient is $O(M^{-1/2})$ and the variance has a positive limit. Lyapunov's condition follows. Under the alternative the deterministic additions to each variance and crossed covariance are $A_M^2\norm{Pg}^2/M$ and $\sg$ times this number. The signal-noise terms are $O_P(A_M/\sqrt M)$ by the same row-sum bound. Taylor expansion gives the shift.
+\end{IEEEproof}
+
+With an ideal population threshold, the leading normal power is
+\[\begin{gathered}
+ \Phi\left(\frac{\sqrt M A^2 e(1-\sg r_0)}{v\sqrt{V_\delta}}
+          -z_{1-\alpha_0}\right).
+\end{gathered}\]
+Here $z_p$ denotes the standard normal quantile. For a finite calibration replace $z_{1-\alpha_0}$ by $z_B$ and average over $B\sim\mathrm{Beta}(n+1-k,k)$, the probability position of the critical value. Solving the population approximation for target power $\pi>\alpha_0$ and $e>0$ gives
+\[\begin{gathered}
+ \Delta_{\rm loc}\ \simeq\
+ \frac{s}{|\kappa|\sqrt N}
+ \left[\frac{v\sqrt{V_\delta}\,(z_{1-\alpha_0}+z_\pi)}
+ {\sqrt M\, e(1-\sg r_0)}\right]^{1/2}.
+\end{gathered}\]
+
+Thus $M^{-1/4}$ is the local amplitude scale for this statistic. The variance comparison $M_{\rm eff}=MV_1/V_\delta$ keeps the correlation within each row. A Riemann sum gives
+\[\begin{gathered}
+ \lim_{\delta\downarrow0}\delta V_\delta=
+ \frac1{12v^2}\sum_j(p_j-r_0)^2w_j^2/q_j
+\end{gathered}\]
+
+so decreasing stride at a fixed span yields diminishing gains in this proxy. This variance limit alone gives no Gaussian law for Pearson ratios at fixed span.

@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193451}
+\definecolor{teal}{HTML}{106557}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}SIGNAL PROCESSING \quad / \quad POWER OF CROSSED CORRELATIONS}
+\fancyhead[R]{\small\sffamily\color{ink}Technical supplement}
+\fancyfoot[L]{\footnotesize\sffamily Research draft \quad 22 December 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sct}[1]{\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\subt}[1]{\par\medskip{\bfseries\color{teal}#1}\quad}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\iim}{\mathrm i}
+\newcommand{\T}{^{\mathsf T}}
+\raggedbottom
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi: #1}}
+\begin{document}
+\newcommand{\sg}{\varepsilon}
+\renewcommand{\thethm}{P\arabic{thm}}
+{\LARGE\bfseries\sffamily\color{ink}Power of Crossed Rolling Correlations\\[3pt] Under Local Changes in Memory\par}
+\medskip
+{\large\sffamily\color{teal}Dependence, effective sample size and calibration uncertainty\par}
+\medskip
+Filippo Gandino and Renato Ferrero \quad $\cdot$ \quad Politecnico di Torino\par
+\medskip
+\textbf{Question.} How much evidence does a rolling correlation provide for a shared change in memory? We derive a power function in the limiting experiment of Theorem S1 of the companion supplement \emph{Fractional Memory After Causal EWMA Normalization}. We then compare it with direct time-series simulations. A matched calibration is assumed throughout. The null in this study is constant memory in both channels. A null of uncorrelated but changing memory is a different experiment.
+
+\sct{Observation model}
+Let $N$ be the number of returns per fit, $M\ge3$ the number of starts and $\delta>0$ the stride divided by the nominal window length. Denote the two channels by $x,y$ and the interlaced frequency grids by $e,o$. For vectors over starts, put $P=I-\ind\ind\T/M$ and $r(a,b)=a\T Pb/(\norm{Pa}\norm{Pb})$. Define
+\[
+ R=\tfrac12\{r(X_e,Y_o)+r(X_o,Y_e)\}.
+\]
+Test direction $\sg=+1$ for concordance or $\sg=-1$ for discordance, separately. A common deterministic profile $b(t)$ with values in $[-1,1]$ defines
+\[
+ g_i=\int_{i\delta}^{i\delta+1}b(t)\dd t,\quad i=0,\ldots,M-1,
+ \qquad A=\frac{\kappa\sqrt{N}\,\Delta}{s}.
+\]
+The two input memory orders are $\Delta b(t)$ and $\sg\Delta b(t)$, with $H=1/2+d$. Thus $\Delta=0.02$ means states $0.48$ and $0.52$. In the local asymptotics $\sqrt N\,\Delta$ is fixed. Conditional on $g$, the four fitted trajectories in the Gaussian limit, in units of their white reference error, are
+\[
+ (X_e,X_o,Y_e,Y_o)=Z+A(1,1,\sg,\sg)\otimes g .
+\]
+This notation stacks four vectors. The covariance of $Z$ is given below. A random profile is allowed if independent of the noise. All finite-grid calculations in this note are conditional on the fitted model constants. For the design used here the band fraction is 0.2, the gain is 0.04, and $s=2.4270141$, $\kappa=0.9688622$. The population coefficient $\kappa$ describes local sensitivity of the memory estimate. It is not a multiplier for $R$.
+
+\subt{Order of limits.}
+Theorem S1 gives the model for fixed $M$ and fixed relative stride as $N$ grows. Statements below about growing $M$ or shrinking stride apply within this Gaussian limit. They do not establish joint asymptotics for the original nonlinear fits under all three changes at once.
+
+\newpage
+\sct{Four independent Gaussian modes}
+For signs $a,b'\in\{-1,1\}$ write $j=(a,b')$, $p_j=ab'$ and $u_j=(1,b',a,ab')\T/2$. Projecting $Z$ on $u_j$ gives a vector $Z_j$ over starts. Let $\mu$ be the contemporaneous correlation of standardized white-input EWMA residuals, $D$ the fixed-gain cross-channel correction, and $C$ the common within-channel correction defined in Theorem S1. The parity and channel exchanges commute. Diagonalizing their covariance in the $u_j$ basis yields independent centered Gaussian vectors with
+\[
+ (K_j)_{il}=\Cov(Z_{j,i},Z_{j,l})=
+ w_j(1-q_j|i-l|\delta)_+,\quad
+ w_j=1+a\mu^2+(1+b')(C+aD),\quad
+ q_j=\begin{cases}1&b'=1,\\2&b'=-1.\end{cases}
+\]
+Indeed, the sum of the same- and opposite-parity kernels is $(1-u)_+$, and their difference is $(1-2u)_+$. The common correction enters only their sum. We assume $w_j>0$, satisfied by the numerical parameters. For distinct starts these matrices are positive definite by the moving-increment representation
+\[
+ Z_{j,i}=\sqrt{q_jw_j}\{B_j(i\delta+1/q_j)-B_j(i\delta)\}
+\]
+with four independent standard Brownian motions. Linear independence of the shifted indicators follows by examining their leftmost nonzero interval successively. Only mode $j_*=(\sg,1)$ is shifted under the alternative, by $2Ag$.
+
+\begin{thm}[Power and calibration]\label{finite}
+Let $F_0$ be the null CDF of $\sg R$. With $n$ independent calibration draws, a one-sided rank test at level $\alpha_0$ rejects if at most $k-1$ draws are at least as large as the observed signed statistic, where $k=\lfloor\alpha_0(n+1)\rfloor\ge1$. Its power in the limiting experiment equals
+\[
+ \pi_n(A,g)=\E_A\left[
+ \sum_{\ell=0}^{k-1}{n\choose\ell}
+ (1-F_0(\sg R))^\ell F_0(\sg R)^{n-\ell}
+ \right].
+\]
+The null rejection rate is $k/(n+1)$. For $n=199$ and $\alpha_0=0.05$, the critical value is the 190th smallest calibration value.
+\end{thm}
+\begin{proof}
+The Gaussian law has a density. Conditional on three trajectories, one Pearson term depends on a nondegenerate Gaussian vector in a centered subspace of dimension at least two. Each fixed correlation level occupies zero volume. Thus ties have probability zero. The number of exceedances conditional on the test statistic is binomial. Exchangeable ranks give the null rate. Joint convergence of finitely many independent copies and absence of ties also justify transfer of the rank decision under the companion local model.
+\end{proof}
+
+\newpage
+\sct{Small signals and effective sample size}
+\subt{Fixed grid.}
+Write $f$ for the bounded conditional rejection probability in Theorem~\ref{finite} evaluated on the null vectors. With $h=Pg$, define $U=2h\T K_{j_*}^{-1}Z_{j_*}$ and $J=4h\T K_{j_*}^{-1}h$. Adding a constant to any trajectory leaves $R$ unchanged, so the Gaussian likelihood ratio for the centered shift gives
+\[
+ \pi_n(A,g)=\E_0[f\exp(AU-A^2J/2)]
+ =\frac{k}{n+1}+\frac{A^2}{2}\E_0[f(U^2-J)]+O(A^4).
+\]
+The odd terms vanish by simultaneous sign reversal and Gaussian exponential moments bound the remainder at fixed grid and $g$. If $Pg=0$ the statistic has exactly its null law for every $A$. For example, a balanced square wave with period equal to one window integrates to zero at every start. More overlapping windows cannot recover that signal within this model.
+
+\begin{thm}[Long records in the limiting experiment]\label{long}
+Fix $\delta>0$ and let $M\to\infty$. Put $v=1+C$, $r_0=D/v$ and
+\[
+ V_\delta=\frac{1}{8v^2}\sum_j(p_j-r_0)^2w_j^2
+ \left[1+2\sum_{\ell\ge1}(1-q_j\ell\delta)_+^2\right].
+\]
+For bounded profiles with $\norm{Pg}^2/M\to e$ and $A=A_M$ such that $\sqrt M A_M^2\to\lambda<\infty$,
+\[
+ \sqrt M\,\sg(R-r_0)\ \Longrightarrow\
+ \mathcal N\!\left(\lambda e(1-\sg r_0)/v,\ V_\delta\right).
+\]
+This holds conditionally for deterministic profile sequences, and by convergence in probability of their energy to a constant for independent random profiles.
+\end{thm}
+\begin{proof}
+Under the null all second-moment averages differ from their expectations by $O_P(M^{-1/2})$ by finite dependence. Sample mean products cost $O_P(M^{-1})$. Taylor expansion of both Pearson ratios about variances $v$ and crossed covariance $D$ gives the leading term of $R-r_0$,
+\[
+ \frac{1}{4Mv}\sum_j(p_j-r_0)\sum_{i=0}^{M-1}(Z_{j,i}^2-w_j).
+\]
+The quadratic contrast follows by diagonalizing the symmetric exchange of both channel and parity. Gaussian pairing gives the displayed variance in the limit. To check normality, diagonalize each $K_j$. Its eigenvalues are uniformly bounded by its absolute row sum for fixed $\delta$. After scaling by $\sqrt M$, every centered chi-square coefficient is $O(M^{-1/2})$ and the variance has a positive limit. Lyapunov's condition follows. Under the alternative the deterministic additions to each variance and crossed covariance are $A_M^2\norm{Pg}^2/M$ and $\sg$ times this number. The signal-noise terms are $O_P(A_M/\sqrt M)$ by the same row-sum bound. Taylor expansion gives the shift.
+\end{proof}
+
+\newpage
+\subt{Detectable amplitude.}
+With an ideal population threshold, the leading normal power under Theorem~\ref{long} is
+\[
+ \Phi\left(\frac{\sqrt M A^2 e(1-\sg r_0)}{v\sqrt{V_\delta}}
+          -z_{1-\alpha_0}\right).
+\]
+Here $z_p$ denotes the standard normal quantile. For a finite calibration replace $z_{1-\alpha_0}$ by $z_B$ and average over $B\sim\mathrm{Beta}(n+1-k,k)$, the probability position of the critical value. Solving the population approximation for target power $\pi>\alpha_0$ and $e>0$ gives
+\[
+ \Delta_{\rm loc}\ \simeq\
+ \frac{s}{|\kappa|\sqrt N}
+ \left[\frac{v\sqrt{V_\delta}\,(z_{1-\alpha_0}+z_\pi)}
+ {\sqrt M\, e(1-\sg r_0)}\right]^{1/2}.
+\]
+At fixed window length and stride in the limit model, the detectable half-range scales as $M^{-1/4}$. Halving it requires approximately 16 times the number of starts if profile energy stays constant in this regime. This asymptotic statement need not be accurate at the observed amplitudes.
+
+\subt{Dependence between starts.}
+Define $M_{\rm eff}=M V_1/V_\delta$. It compares the null variance of this particular statistic with that of the same statistic on independent rows. The four series within a row remain correlated. Effective sample sizes for a single Pearson coefficient need a different variance calculation \cite{afy}. Here
+\[
+ \lim_{\delta\downarrow0}\delta V_\delta=
+ \frac1{12v^2}\sum_j(p_j-r_0)^2w_j^2/q_j
+\]
+by a Riemann sum. Thus the variance-based count has diminishing returns under dense sampling at a fixed span. This argument concerns a long-record variance proxy. At fixed span the Brownian representation separately shows almost sure convergence of the discrete correlations to centered integral correlations as the mesh vanishes. Each path is continuous and nonconstant almost surely. The same holds for the moving average of the bounded deterministic profile. This is a fixed-span limit of the statistic, with no assertion of a Gaussian law for the ratios.
+
+\subt{Profile energy.}
+For a record divided into $B$ equal blocks with a uniform balanced assignment of signs, let $G_{ij}$ be the fraction of window $i$ inside block $j$. For $g=G b$, the label covariance is $B(I-\ind\ind\T/B)/(B-1)$. Since $G\ind=\ind$,
+\[
+ \E\{\norm{Pg}^2/M\}=\frac{B}{M(B-1)}\norm{PG}_F^2 .
+\]
+At $T=120000$, window 10000 and step 200, this gives 0.212, 0.389, 0.634, 0.815 and 0.876 for block sizes 2500, 5000, 10000, 20000 and 30000. Adjacent blocks can carry identical signs. Block size is the label update interval, not necessarily a realized run length.
+
+\newpage
+\sct{Finite-grid approximation and simulation}
+The long-record local formula can overstate power at moderate amplitudes. We derive a second approximation by retaining the signal contribution to the Pearson denominators and the covariance of signal-noise products. Put $h=Pg$, $T_j=\tr(PK_j)$, $S_j=\tr(PK_jPK_j)$ and
+\[
+ U_A=\tfrac14\sum_j T_j+A^2 h\T h,\qquad
+ t_A=\frac{\tfrac14\sum_jp_j T_j+\sg A^2 h\T h}{U_A}.
+\]
+These are built from expectations of centered sums. In general $t_A\ne \E R$. Expanding both Pearson correlations to first order in the random centered sums gives
+\[
+ R_{\rm lin}-t_A=\frac{1}{4U_A}\sum_j(p_j-t_A)(Z_j\T P Z_j-T_j)
+ +\frac{A(1-\sg t_A)}{U_A}h\T Z_{j_*}.
+\]
+Indeed the averaged cross-product sum has eigenvalues $p_j/4$ in the four modes, and the averaged sum of squares has eigenvalues $1/4$. The shifted mode has deterministic mean $2Ag$. Gaussian odd moments vanish. Independence of the modes and Gaussian pairing yield
+\[
+ \Var R_{\rm lin}=
+ \frac{\sum_j(p_j-t_A)^2S_j/8+A^2(1-\sg t_A)^2 h\T K_{j_*}h}{U_A^2}.
+\]
+This variance is exact for the linearization. Approximating $R$ by a normal variable with this center and variance under each hypothesis gives a design calculation. We average over 512 balanced profiles and 512 midpoint quantiles of the beta calibration variable. Direct simulation of $R$ remains the primary result.
+
+\subt{Simulation protocol.}
+We take innovation correlation 0.99 and plug in $\mu=0.9897783$, $C=-0.0140433$, $D=-0.0139084$ from 96 independent white-innovation EWMA streams of $2^{17}$ retained observations and correction lags through 1024. The number of returns is $N=W-1$, with nominal window $W$ and stride $S$. Use $M=1+\lfloor(T-W)/S\rfloor$ and $\delta=S/W$, rounding the one-sample length distinction in the limiting kernels and profile averages. Simulate independent Gaussian moving sums for the four modes, with twice the grid resolution if needed. No independent-row approximation is used.
+
+Each of 24 designs uses 100 independent batches of 199 calibration and 200 test trajectories. Within a batch we reuse the same noise and labels across the 51 half-ranges $0,0.001,\ldots,0.050$ and both test directions. Intervals use the standard error across batch proportions and a Student critical value with 99 degrees of freedom. They include simulated threshold variation, conditional on the model parameters. They neither account for model misspecification nor provide simultaneous coverage. Under the null, upper rejection rates across designs ranged from 4.57 to 5.29 percent. Separate dense-matrix checks on nine starts reproduced the mode covariance and linearized variance to within $2\times10^{-14}$.
+
+\newpage
+\sct{Power curves and the 80 percent design point}
+Take $W=10000$, $S=200$, label blocks of 10000 and $\Delta=0.02$. We draw uniformly from balanced binary labels, independently for each test trajectory. The two directions are separate one-sided tests at nominal 5 percent. The last column is the first tested half-range reaching estimated upper power 0.80. Grid crossings are descriptive.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$T/1000$ & $M$ & $M_{\rm eff}$ & Upper (95\% MC interval) & Lower & Normal$^*$ & $\Delta_{80,+}$\\
+\midrule
+120 &551 &22.0 &0.462 (0.449, 0.474)&0.384&0.420&0.029\\
+240 &1151&46.0 &0.699 (0.686, 0.712)&0.675&0.694&0.023\\
+300 &1451&58.0 &0.786 (0.774, 0.797)&0.774&0.783&0.021\\
+320 &1551&62.0 &0.814 (0.803, 0.824)&0.796&0.806&0.020\\
+340 &1651&66.0 &0.831 (0.821, 0.841)&0.829&0.826&0.020\\
+360 &1751&70.0 &0.847 (0.839, 0.856)&0.837&0.851&0.020\\
+480 &2351&94.0 &0.922 (0.916, 0.928)&0.929&0.930&0.018\\
+720 &3551&142.0&0.982 (0.980, 0.985)&0.987&0.987&0.016\\
+960 &4751&190.0&0.996 (0.995, 0.997)&0.998&0.998&0.015\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small $^*$Finite-grid Gaussian approximation to upper power. The simpler asymptotic local formula gives 0.628 at 120k and 0.977 at 360k with a population threshold. We do not use it to set the required record length.}
+\begin{center}\includegraphics[width=.98\linewidth]{power_curves.pdf}\end{center}
+{\small\textbf{Fig. P1.} Both panels simulate the same Gaussian experiment. The dashed line marks 80 percent power. The left panel shows pointwise Monte Carlo intervals.}
+
+\subt{Duration and stride.}
+At 120k the upper power estimates at strides 100, 200, 1000, 2000, 5000 and 10000 are 0.464, 0.462, 0.453, 0.469, 0.462 and 0.419. At stride 200 the upper powers for label blocks 2500, 5000, 10000, 20000 and 30000 are 0.152, 0.283, 0.462, 0.578 and 0.615. Doubling the window to 20000 while retaining 10000-sample blocks and stride 200 gives 0.343. Additional starts alone cannot compensate for short regimes. We next compare predicted power with direct fits at a common stride of 2000.
+
+\newpage
+\sct{Direct time-series sensitivity check}
+We repeated the upper test using the nonlinear Whittle fits. At stride 2000, record lengths of 120000, 360000, 600000 and 960000 give 56, 176, 296 and 476 starts, respectively. The comparison with archived EXP-085 uses stride 200 at 120000. All fits use 9999 returns, bins 5 through 2000 and lagged EWMA normalization with gain 0.04 after a 1024-sample warm-up.
+
+\subt{Generator.}
+Under constant memory the driving pair is white Gaussian with correlation 0.99. Under concordance, two fractional Gaussian noise banks at $H=0.48$ and $0.52$ use the same underlying innovations through circulant embedding. A shared, balanced random permutation selects a bank every 10000 samples. In all scenarios a common AR coefficient alternates between $\pm0.1$ every 15000 observations with random initial sign and phase. Before the AR filter, the volatility scenario multiplies both inputs by $\exp(v_t-0.01/(1-0.98^2))$, where $v_t=0.98v_{t-1}+0.1\eta_t$ with independent standard normal innovations. The jump scenario additionally adds a shared $N(0,8^2)$ shock with probability 0.0005 per sample. These models extend beyond Theorem S1.
+
+\subt{Calibration.}
+Each scenario has 399 independent replicate indices with paired null and alternative paths. The original split uses 199 for calibration and 200 for testing. We also average exactly over possible calibration sets. For alternative $i$ let $K_i$ count null values at least as large among the other 398 indices. Its conditional rejection probability is
+\[
+ \Pr\{\operatorname{Hypergeom}(398,K_i,199)\le9\}.
+\]
+Average this over $i$, then give equal weight to all three scenarios. The jackknife deletes the same replicate index across scenarios and all four matched lengths. Averaging over splits adds no independent paths. For the null this averaging gives exactly 5 percent by ranks in the absence of ties.
+
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$T/1000$ & Stride & FPR & Split & Base & Vol. & Jumps & Mean (SE) & Limit\\
+\midrule
+120 & 200 & .030 & .315 & .386 & .337 & .325 & .349 (.024) & .462\\
+120 & 2000 & .032 & .335 & .427 & .356 & .352 & .378 (.037) & .469\\
+360 & 2000 & .073 & .695 & .722 & .627 & .640 & .663 (.035) & .841\\
+600 & 2000 & .062 & .895 & .950 & .872 & .829 & .883 (.019) & .964\\
+960 & 2000 & .075 & .972 & .991 & .957 & .950 & .966 (.009) & .997\\
+\bottomrule
+\end{tabular}\end{center}
+{\small FPR and Split are mean null and alternative rejection rates on the fixed split. Base, Vol., Jumps and Mean average over calibration sets. Limit is the Gaussian model at the same stride.}
+
+\subt{Calibration variability.}
+Mean fixed-split false positive rates are 0.062 at 600000 and 0.075 at 960000. Conditional performance depends on the calibration trajectories. We use the integrated estimates to compare lengths. Calibration is specific to the generator, including the nuisance processes. At 600000 with volatility and jumps, 20000 random reallocations of the same indices give a 5th to 95th percentile range of 0.770 to 0.890 for the observed rejection fraction. This measures sensitivity to the split. It is not a confidence interval for power.
+
+\subt{Separation of the two cases.}
+At 960000, adding shared volatility to the base process increases mean $R$ by 0.0845 under constant memory and 0.0341 under concordance. The difference between the two means shrinks by 0.0504 (paired SE 0.0015). At 600000 it shrinks by 0.0520 (SE 0.0017). This helps explain why volatility can reduce power despite a higher mean correlation under concordance.
+
+\subt{Scope.}
+Only the upper test against constant memory was run directly. The four lengths cannot locate an exact crossing or establish power for market data. The generator with changing autoregression and switched noise banks lies outside the local theorem even in the base case.
+
+\newpage
+\sct{How much data support 80 percent power?}
+At 600000, estimated mean power reaches 0.883. The jump scenario gives 0.829 with a lower bound of 0.736. At 960000 all three lower bounds exceed 0.80. The mean gain from 600000 to 960000 is 0.083 (paired jackknife SE 0.019).
+
+\begin{center}\includegraphics[width=.98\linewidth]{direct_power.pdf}\end{center}
+{\small\textbf{Fig. P2.} Matched stride of 2000 and half-range 0.02. Panel A gives pointwise 95 percent Monte Carlo intervals for the direct mean. Panel B shows each direct estimate with a simultaneous lower bound. Dotted lines mark the target. Connecting segments in A guide the eye between tested lengths.}
+
+\subt{Uncertainty.}
+We use the delete-one jackknife standard error $s_p$ of each integrated estimate $p$. On the logit scale we use $s_p/[p(1-p)]$ and invert the normal limits. For the two new lengths we use a one-sided Bonferroni critical value $z_{1-0.05/8}$ across the three scenarios and their mean at each length. These are approximate simultaneous 95 percent lower bounds. A separate percentile bootstrap resamples the 399 indices jointly across lengths and scenarios 9999 times, recomputing calibration probabilities for each resample.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$T/1000$ & Base & Vol. & Jumps & Mean & Mean 95\% interval & Bootstrap 95\%\\
+\midrule
+600 & .899 & .801 & .736 & .826 & (.840, .916) & (.845, .918)\\
+960 & .953 & .913 & .896 & .933 & (.942, .980) & (.943, .981)\\
+\bottomrule
+\end{tabular}\end{center}
+{\small Columns 2--5 give simultaneous lower bounds. The two intervals are pointwise for the mean.}
+
+\begin{thebibliography}{1}\small
+\bibitem{afy} S. Afyouni, S. M. Smith and T. E. Nichols, \emph{Effective degrees of freedom of the Pearson's correlation coefficient under autocorrelation}, NeuroImage, vol. 199, pp. 609--625, 2019. \doi{10.1016/j.neuroimage.2019.05.011}.
+\end{thebibliography}
+\end{document}

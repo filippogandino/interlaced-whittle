@@ -1,0 +1,92 @@
+\section{Fixed fractional order and long-horizon scaling}\label{sec:XVI}
+Set $v=1$, $d_t=d\in(-1/2,1/2)$ and suppress the channel index. The analysis in this section uses $Y$ without division by $\sqrt c$. Write $\Gamma(h)=\E X_t X_{t+h}$ and $R(h)=\E Y_tY_{t+h}$. Set $S_n(Y)=\sum_{t=1}^nY_t$. For $d\ne0$, fractional differencing gives [\HoskingRef]
+\[\begin{gathered}
+ \Gamma(h)=\frac{\Gamma_{\!E}(1-2d)}{\Gamma_{\!E}(1-d)\Gamma_{\!E}(d)}
+   \frac{\Gamma_{\!E}(h+d)}{\Gamma_{\!E}(h+1-d)}
+   \sim c_d h^{2d-1} ,
+\end{gathered}\]
+for $h\ge1$, where $\Gamma_{\!E}$ denotes Euler's gamma function and $c_d$ is the prefactor. The input spectrum is $f_d(u)=|2\sin(\pi u)|^{-2d}$ in cycles per sample. For a finite history write
+\[\begin{gathered}
+ F_m(x)=x_0\left(\sum_{j=1}^m w_j x_j^2\right)^{-1/2},
+ \\ x=(X_t,X_{t-1},\ldots,X_{t-m}).
+\end{gathered}\]
+
+\begin{thm}[Partial-sum scaling]\label{fixedorder}
+For each fixed $0<\alpha<1$ there is $a_d>0$ such that $R(h)\sim a_d^2\Gamma(h)$ for $d\ne0$. Nevertheless,
+\[\begin{gathered}
+ \begin{array}{ll}
+ 0<d<1/2: &\displaystyle\frac{\Var S_n(Y)}{\Var S_n(X)}\longrightarrow a_d^2,\\[6pt]
+ -1/2<d<0: &\displaystyle\frac{\Var S_n(Y)}{n}\longrightarrow
+                   \sum_{h\in\mathbb Z}R(h)>0 .
+ \end{array}
+\end{gathered}\]
+For $d=0$ the output is uncorrelated across time with variance $c$. Thus the partial-sum exponent of the output is $1/2+\max(d,0)$.
+\end{thm}
+\subt{Proof, step 1. Derivatives and large lags.}
+Put $D_m=\sum_{j=1}^m w_j x_j^2$. For fixed $\ell$ and $m\ge\ell$, the first $\ell$ past values have covariance with smallest eigenvalue $\lambda_\ell>0$ since $f_d>0$ a.e. Thus $D_m$ dominates $w_\ell\lambda_\ell\chi_\ell^2$. Take $\ell>2p$ for inverse moment $p$. These bounds and fixed Gaussian moments are uniform on compact $d$-intervals inside $(-1/2,1/2)$ by continuity of the finite covariance and compactness.
+
+Regularize by $F_{m,\varepsilon}=x_0(D_m+\varepsilon)^{-1/2}$, $\varepsilon>0$. Through derivative order three each distinct past index contributes a weight. Other factors are coordinate products and inverse powers bounded using $D_m$. Since $\sum w_j=1$, grouping repeated indices and applying H\"older bounds the sum of derivative $L^p$ norms uniformly in $\varepsilon,m$ for large $m$. The omitted weights sum to $(1-\alpha)^m$. The mean value bound for retained inverse powers gives the same truncation rate for the function and derivative arrays extended by zero.
+
+Take $m=\lfloor h/3\rfloor$. Multiply the cross-covariance $C$ of the two lagged blocks by $\theta\in[0,1]$. Price's formula [\PriceRef] differentiates the regularized product expectation $r$ times by contracting $C^{\otimes r}$ with the expected product of order-$r$ derivatives, one array per block. Marginals stay fixed. The bounds above and Cauchy--Schwarz dominate Taylor's integral remainder uniformly in $\theta$ as $\varepsilon\downarrow0$. At $\theta=0$ the blocks are independent and oddness removes orders zero and two. Thus
+\[\begin{gathered}
+ R(h)=\sum_{i,j=0}^m \E[\partial_i F_m]\E[\partial_j F_m]\,\Gamma(h+i-j)
+      \\ {}+O(\max_{ij}|C_{ij}|^3)+O((1-\alpha)^m).
+\end{gathered}\]
+Here the order constants are dimension-free by the summed derivative bounds and Cauchy--Schwarz. The ratios $\Gamma(h+i-j)/\Gamma(h)$ are bounded uniformly on these blocks and tend to one for any fixed $i,j$. Thus $R(h)/\Gamma(h)\to a_d^2$, where $a_d=\lim_m\sum_i\E[\partial_iF_m]$.
+
+\subt{Step 2. Nonvanishing of the linear coefficient.}
+Let $\Sigma$ be the covariance of the $m$ past inputs, $\gamma$ their covariance vector with $X_t$, $W=\operatorname{diag}(w_1,\ldots,w_m)$ and $A=I+2s W^{1/2}\Sigma W^{1/2}$. Put
+\[\begin{gathered}
+ L_m(s)=\det(A)^{-1/2},\quad y=(I+2s\Sigma W)^{-1}\ind,\\
+ a_m(s)=1-2s\gamma\T W y,\qquad b_m(s)=s\ind\T W y .
+\end{gathered}\]
+Gaussian completion of the square and the Laplace integral for the inverse square root give
+\begin{equation}\label{tilt}
+ \E F_m(x+z\ind)=\frac{z}{\sqrt\pi}\int_0^\infty
+ s^{-1/2}L_m(s)a_m(s)e^{-z^2 b_m(s)}\,\dd s.
+\end{equation}
+The tilted past and current means are $zy$ and $za_m(s)$. Since $Wy=W^{1/2}A^{-1}W^{1/2}\ind$ and $0<A^{-1}\le I$, Cauchy--Schwarz in the $A^{-1}$ metric and $|\gamma_j|\le\Gamma(0)$ give $|\gamma\T Wy|\le\Gamma(0)$. Thus $|a_m(s)|\le1+2s\Gamma(0)$ and $0<b_m(s)\le s$ for $s>0$. Keeping $\ell=8$ past terms in the Laplace expectation gives $L_m(s)\le(1+2sw_\ell\lambda_\ell)^{-\ell/2}$ for $m\ge\ell$. The first three derivatives of $ze^{-b z^2}$ are bounded by $C(1+b)$ uniformly in $z$ by rescaling. This gives integrable domination in (\ref{tilt}). On the left differentiate the shifted Gaussian density, then integrate by parts using the regularization in step 1.
+
+For $d<0$, $\gamma<0$ and $A$ has nonpositive off-diagonals. Writing $A=c_0 I-M$ with $c_0$ its largest eigenvalue gives $M\ge0$ entrywise with spectral radius below $c_0$. The Neumann series gives $A^{-1}\ge0$ entrywise, hence $y\ge0$ and $a_m(s)\ge1$. At $d=0$, $a_m(s)=1$.
+
+For $d>0$ let $P$ denote the inverse covariance of the full $(m+1)$-block. We show that its off-diagonal entries are nonpositive and $P\ind\ge0$. On a finite cycle take the graph Laplacian $Q$ with Fourier symbol $4\sin^2(\pi u)$. For $\delta>0$ the precision $Q^d+\delta I$ has these two properties. Indeed,
+\[\begin{gathered}
+ Q^d=\frac{d}{\Gamma_{\!E}(1-d)}
+       \int_0^\infty (I-e^{-tQ})\,t^{-1-d}\dd t
+\end{gathered}\]
+by scalar integration by parts on each eigenvalue. The exponential is a stochastic matrix by the power series after a scalar shift. Both properties survive marginalization. For retained and discarded sets $U,V$, $S=P_{UU}-P_{UV}P_{VV}^{-1}P_{VU}$ has nonpositive off-diagonals and $S\ind=(P\ind)_U-P_{UV}P_{VV}^{-1}(P\ind)_V\ge0$ by inverse positivity, with $P$ here the initial precision. First increase the cycle length at fixed $\delta$, then send $\delta$ to zero. The fixed-block covariances converge by Riemann sums and domination by the integrable $f_d$. Continuity of finite-block inversion proves the claim. Consequently
+\[\begin{gathered}
+ a_m(s)=\left[(P+2s\operatorname{diag}(0,W))^{-1}P\ind\right]_0\ge0
+\end{gathered}\]
+by the tilted full-block mean. For every $d$, on a sufficiently small fixed interval of positive $s$ we have $a_m(s)\ge1/2$, $L_m(s)\ge e^{-s\Gamma(0)}$ by Jensen, and
+$b_m(s)\ge s w_1/(1+2s\Gamma(0))$ by the trace bound on $W^{1/2}\Sigma W^{1/2}$. Differentiating $ze^{-bz^2}$ at zero gives 1 and $-6b$ at orders one and three. Integrating on a fixed subinterval away from zero and using the signs elsewhere gives $a_d>0$ and a strictly negative limiting sum of expected third derivatives.
+
+\subt{Step 3. Strictly positive long-run variance for $d<0$.}
+For $d=0$, $Y_t$ is a martingale difference of variance $c$. For $d>0$ summing the covariance asymptotic with triangular weights proves the partial-sum ratio. For $d<0$, absolute summability gives the stated limit except for strict positivity. For this last point let $T_{ijk}$ be the limiting expected third derivative array. It is absolutely summable. The continuous function
+\[\begin{gathered}
+ B(u,v,w)=\sum_{i,j,k\ge0}T_{ijk}\exp[-2\pi\iim(iu+jv+kw)]
+\end{gathered}\]
+has $B(0,0,0)<0$ by step 2. The third Gaussian chaos component of $Y$ has spectral density on the unit torus
+\[\begin{gathered}
+ f_3(\omega)=\frac{1}{6}\iint |B(u,v,\omega-u-v)|^2
+\\ \hspace{3em}\times f_d(u)f_d(v)f_d(\omega-u-v)\dd u\dd v .
+\end{gathered}\]
+Indeed write the finite Gaussian block as $x=LZ$ with $Z$ standard normal. Hermite projection and three integrations by parts in $Z$ give
+\[
+ \Pi_3 F_m=\tfrac16\sum_{i,j,k=0}^m
+ (\E\partial_{ijk} F_m)\,{:}x_i x_j x_k{:}.
+\]
+The three factors of $L$ from the chain rule turn the Wick products of $Z$ into those of $x$ by multilinearity. The six cross pairings give $6/(3!)^2=1/6$ in the spectral convolution. Projection is contractive in $L^2$ and the derivative arrays converge in $\ell^1$, hence the finite Fourier kernels converge uniformly. For $d<0$, $f_d$ is continuous and bounded, so the densities converge uniformly too. At zero the integrand is positive near the origin except on the three lines $uv(u+v)=0$. Thus $f_3(0)>0$. Projection onto the same third chaos at all times gives
+\[
+ n^{-1}\Var S_n(Y)\ge \int_{\mathbb T} K_n f_3\longrightarrow f_3(0),
+\]
+where $K_n$ is the unit-mass Fej\'er kernel. \hfill$\square$
+
+\subt{Finite-scale consequence.}
+Fix $d<0$. Put $V(n)=\Var S_n(Y)$ and $\sigma^2=\sum_h R(h)$. Summing $R(h)\sim a_d^2c_d h^{2d-1}$ gives
+\[\begin{aligned}
+ V(n)-n\sigma^2
+ &=-2\sum_{h=1}^{n-1}hR(h)-2n\sum_{h\ge n}R(h)\\
+ &\sim \frac{a_d^2c_d}{d(1+2d)}n^{1+2d}>0 .
+\end{aligned}\]
+For fixed integer $b>1$, $\log[V(bn)/V(n)]/(2\log b)$ tends to $1/2$ at fixed gain. Reversing the limits gives $1/2+d$. Indeed as $\alpha\downarrow0$, $V_t\to\Gamma(0)$ in $L^2$ since $\Var V_t\le2\alpha\sum_h\Gamma(h)^2$. Inverse moments remain bounded by Jensen: for any required order $p$, group the past into consecutive blocks of length $\ell>2p$. Their normalized internal weights tend to $1/\ell$, so step 1 bounds the inverse moments of each block average uniformly. The full history is a convex combination of these averages. Hence $Y_t\to X_t/\sqrt{\Gamma(0)}$ in $L^2$ by uniform integrability. This gives the input slope at fixed $n$, then $1/2+d$ by the same summation since $f_d(0)=0$.

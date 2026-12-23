@@ -1,0 +1,72 @@
+{
+  "created_for": "Private companion materials for manuscript revision v14",
+  "source_archive": "EXP084.zip",
+  "source_archive_sha256": "1939b2bf3c2318c429668b8d02f6926d2c6412c5631c6032ee34a08a17fce442",
+  "source_archive_size_bytes": 16406319,
+  "results_configuration_source": {
+    "archive": "risultati_EXP084.zip",
+    "archive_sha256": "1a5d7f3396dc8f54dac0fbfbc1251a5827f2eaed310d5590187aca1a44538d2c",
+    "member": "config.json",
+    "member_sha256": "6e6ac3ecd8c41d585c72c9be8c9613fb6ae8d24a9b51126376d42c43f31ed9d9"
+  },
+  "included_original_files": [
+    {
+      "path": "EXP084/run.py",
+      "size_bytes": 3420,
+      "sha256": "9d13cd2a41df897f11873520a1a3cec386fe61f6249df9ea733abd0242b0b943"
+    },
+    {
+      "path": "EXP084/LEGGIMI.md",
+      "size_bytes": 3840,
+      "sha256": "c4b185df675441b58b4a824378121617bd06aa5ac067bcdc0c70a5588e744ad1"
+    },
+    {
+      "path": "EXP084/requirements.txt",
+      "size_bytes": 36,
+      "sha256": "32d5b1fea6acffdd037de4de2de8b2303cf7ad1c82d566e03379951d8a790e54"
+    },
+    {
+      "path": "EXP084/base.py",
+      "size_bytes": 4612,
+      "sha256": "2d6178feaa0ba9c1900e4e603ad95a1d639eb7e073f5c439faaff0bad412216e"
+    }
+  ],
+  "excluded_original_files": [
+    {
+      "path": "EXP084/storico.csv",
+      "size_bytes": 62523356,
+      "sha256": "ce1db408b2ebb217b7ccb19d82d7fd0c56932457384d927d778536e24ee0e4e6",
+      "reason": "Input price series excluded; no raw market prices or returns are included in this derivative."
+    },
+    {
+      "path": "EXP084/anno26.csv",
+      "size_bytes": 10433662,
+      "sha256": "987364c36cd5e622c390d86e618602aa25b228876f9207bdbed730994cbd4955",
+      "reason": "Input price series excluded; no raw market prices or returns are included in this derivative."
+    }
+  ],
+  "code_hashes_match_recorded_run": {
+    "base.py": {
+      "recorded": "2d6178feaa0ba9c1900e4e603ad95a1d639eb7e073f5c439faaff0bad412216e",
+      "extracted": "2d6178feaa0ba9c1900e4e603ad95a1d639eb7e073f5c439faaff0bad412216e",
+      "match": true
+    },
+    "run.py": {
+      "recorded": "9d13cd2a41df897f11873520a1a3cec386fe61f6249df9ea733abd0242b0b943",
+      "extracted": "9d13cd2a41df897f11873520a1a3cec386fe61f6249df9ea733abd0242b0b943",
+      "match": true
+    }
+  },
+  "new_files": [
+    "README_codice_senza_prezzi.md",
+    "PROVENIENZA.json",
+    "config_esperimento_originale.json"
+  ],
+  "limitations": [
+    "The original source files are preserved byte for byte.",
+    "The original LEGGIMI describes the historical package that included prices; its statements about included prices do not apply to this derivative.",
+    "External input price files must be acquired and prepared separately.",
+    "No simulation or full financial analysis was rerun while creating this derivative.",
+    "No statement of a public repository, public release, or third-party data redistribution permission is made."
+  ]
+}

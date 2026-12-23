@@ -1,0 +1,48 @@
+\section{Convergence of the fitted moments}\label{sec:VIII}
+The expansion in probability alone does not justify replacing the covariance of fitted errors by that of their Gaussian limit. We give an additional argument for the unconstrained exact minimizer. All bounds below concern sufficiently large $N$ for each fixed moment order.
+
+\begin{thm}[Moment transfer]\label{mom}
+In Theorems~\ref{profile}--\ref{fixed} and Corollary~\ref{shrinking}, all fixed joint polynomial moments of the normalized estimation errors converge to the corresponding Gaussian moments. In particular
+\[\unmath{
+ \frac{\Cov(\widehat H_{ip},\widehat H_{jq})}{\sigma_p\sigma_q}
+ \ \longrightarrow\ \Cov(Z_{ip},Z_{jq}).
+}\]
+\end{thm}
+\begin{IEEEproof}
+Write $h=\widehat\beta-\beta_0$, $m=m_p$, $Q(t)=m^{-1}\sum J_k\exp(-z_k\T t)$, $g=-\nabla Q(0)$ and $H_0=\nabla^2Q(0)$. For the fractional case use $v=1$. For fixed gain divide $Y$ by $(\E R^2)^{1/2}$ before forming the periodogram. For shrinking gain use $Y$ directly. These normalizations are deterministic and bounded above and below. Let $C_s$ denote constants depending on a fixed moment order $s\ge2$.
+
+\subt{A. High moments and curvature.}
+We show that for some $c>0$ and every fixed $A>0$,
+\begin{equation}\label{high}\fitmath{
+ \norm{\sqrt m\,g}_{L^s}\le C_s,\\
+ \Pr\{\lambda_{\min}(H_0)<c\}=O_A(N^{-A}).
+}\end{equation}
+For the Gaussian models, the centered entries of $\sqrt m\,g$ and $\sqrt m H_0$ have bounded variances. For Theorem~\ref{profile} this follows directly from (\ref{kernel}). For Theorem~\ref{fraction} use the maps of Section~\ref{sec:VI} with weights $z_k/\sqrt m$ or $z_k z_k\T/\sqrt m$, entrywise. Their squared sums are bounded and their maxima are $O(\log^2 N/\sqrt N)$. The pure residual matrix has Frobenius norm bounded by $\max|l_k|\norm D_F^2=O(\log^3N/\sqrt N)$, and the mixed term was bounded there. The means satisfy $\sqrt m\,\E g=o(1)$ and $\E H_0\to G$. Centered Gaussian quadratic forms have $L^s$ norms bounded by $C_s$ times their standard deviations. Indeed after diagonalization, expansion of any even moment leaves only indices of multiplicity at least two, bounded using $\sum|\lambda_i|^r\le(\sum\lambda_i^2)^{r/2}$ for $r\ge2$. Markov's inequality at arbitrarily high orders proves (\ref{high}).
+
+For the gain models let $y_t$ denote the normalized observations just specified. All fixed marginal moments are uniformly bounded by the inverse-moment arguments in Section~\ref{sec:VII}. For a symmetric matrix $K$ with its diagonal removed, independent common signs give
+\[\unmath{
+ \left\|\sum_{i\ne j}K_{ij}\xi_i\xi_j y_i y_j\right\|_{L^s}
+ \\ \le C_s\left\|\left(\sum_{i\ne j} K_{ij}^2 y_i^2 y_j^2\right)^{1/2}\right\|_{L^s}
+ \le C'_s\norm K_F .
+}\]
+For the first inequality condition on $y$ and expand an even moment. Taking absolute coefficients and replacing signs by independent Gaussians increases the upper bound since odd moments vanish and even Gaussian moments are at least one. The resulting zero-diagonal Gaussian form obeys the preceding bound. The second inequality follows by the triangle inequality in $L^{s/2}$ and H\"older's inequality.
+
+
+The gradient has zero diagonal because $\sum z_k=0$. The off-diagonal part of each Hessian entry is $O_{L^s}(N^{-1/2})$ by (\ref{kernel}). Its diagonal contribution as a matrix is $G_p N^{-1}\sum y_t^2$. To bound this from below, write $y_t=c_t\epsilon_t/\sqrt{V_t}$ with deterministic $c_t\ge c_0>0$. Cauchy--Schwarz gives
+\[\unmath{
+ N^{-1}\sum y_t^2\ge
+ c_0^2\frac{(N^{-1}\sum|\epsilon_t|)^2}{N^{-1}\sum V_t}.
+}\]
+The mean absolute innovation is bounded away from zero except on an event of exponentially small probability, by a binomial lower bound counting $|\epsilon_t|\ge1/2$. The denominator is $\sum_{j\in\mathbb Z} b_j\epsilon_j^2$ with $0\le b_j\le C/N$ and $\sum b_j\le C$, by summing over the window the lag weights on innovation $j$, including $j$ before the window, and dividing by $N$. The centered Gaussian bound above gives fluctuations $O_{L^s}(N^{-1/2})$ by truncation, uniformly in the gain. This proves (\ref{high}) also for the gain models.
+
+\subt{B. Global control on rare events.}
+There is a constant $\kappa>0$ such that in every unit direction $e$ some $k$ satisfies $z_k\T e\le-\kappa$. Indeed the limiting centered projection has mean zero and strictly positive variance. A strictly negative value persists on a small interior frequency interval and a neighborhood of $e$. Use a finite cover of the unit circle and convergence of the design means. Thus $Q(h)\le Q(0)$ implies
+\[\unmath{
+ \kappa\norm h\le\log m+\log^+ Q(0)+\max_k\log^- J_k,
+ \\ \log^\pm x=\max(0,\pm\log x).
+}\]
+Uniformly $\E Q(0)=O(1)$. Also $\Pr(J_k\le x)\le C\sqrt{Nx}$ for $0<x<1$. In the gain models condition on all innovations preceding the last window sample. Project the complex transform onto the phase of that last coefficient. The resulting normal variate has conditional standard deviation at least $c_0/\sqrt{NV_{\rm last}}$ and $\E\sqrt{V_{\rm last}}\le C$. In the Gaussian cases the expected normalized power is bounded below. For the fractional model integrate $F_N^*$ on $|u-k/N|\le 1/(4N)$, where the spectral ratio is bounded below and the kernel exceeds $cN$. At least one real component thus has variance bounded below, giving the stronger $C\sqrt x$ bound. These estimates also ensure positive ordinates almost surely. For $u>0$, the union bound gives $\Pr(\max_k\log^- J_k>u)\le\min(1,CN^{3/2}e^{-u/2})$, and Markov gives $\Pr(\log^+ Q(0)>u)\le Ce^{-u}$. Splitting the first tail integral at $3\log N$ and integrating both bounds gives $\norm h_{L^s}=O_s(\log N)$.
+
+\subt{C. Local control and conclusion.}
+On $\norm t\le r_N=1/\log N$, $\nabla^2Q(t)\succeq c_1 H_0$ for a fixed $c_1>0$ since $\max\norm{z_k}=O(\log N)$. Outside an event of probability $O_A(N^{-A})$, (\ref{high}) yields $H_0\succeq cI$ and $\norm g\le c_1 c r_N/4$. The minimum lies inside that ball by the boundary comparison, with $\norm h\le 2\norm g/(c_1c)$. On the exceptional event use Cauchy--Schwarz with the global $2s$ moment and choose $A>s+2$. Hence $\sup_{N\ {\rm large}}\E\norm{\sqrt m h}^s<\infty$ at every fixed order. Uniform integrability and joint weak convergence give the claim.
+\end{IEEEproof}

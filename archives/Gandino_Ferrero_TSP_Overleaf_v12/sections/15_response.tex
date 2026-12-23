@@ -1,0 +1,83 @@
+\section{Response to local fractional alternatives}\label{sec:XV}
+We use the design of Section~II, the Gaussian innovation vector and Lipschitz variances of Section~VII, and the numbering and bibliography of the article. Set $w_j=\alpha(1-\alpha)^{j-1}$ with $0<\alpha<1$. For $j\ge1$ put
+\[\begin{gathered}
+ b_j(d)=\frac{d}{j}\prod_{\ell=1}^{j-1}(1+d/\ell),\qquad b_0(d)=1,\\
+ X_{a,t}=\sqrt{v_a(t/N)}\sum_{j\ge0}b_j(d_{a,t})\eps_{a,t-j}.
+\end{gathered}\]
+The output time sets the order for every integer $t$, including the initial history. Fit (1) to $Y_t=X_t/\sqrt{V_t}$, where $V_t=\sum_{j\ge1}w_j X_{t-j}^2$ and channel indices are suppressed. Write $\av f=\nu^{-1}\int_0^\nu f(u)\dd u$, $z=x-\av x$, $G=\av(zz\T)$ and $s^2=2(G^{-1})_{11}/\nu$. Then
+\[\begin{gathered}
+ P_h=2e_1\T G^{-1}\av[z(u)\cos(2\pi hu)]=2s B_h .
+\end{gathered}\]
+The second regressor gives $P_1=0$. The $L^2$ Fourier series of $x_1$ gives $\sum_{h\ge1}P_h/h=1$, and Parseval gives $\sum_h P_h^2<\infty$. Under white input set
+\[\begin{gathered}
+ W_t=\sum_{j\ge1}w_j\eps_{t-j}^2,\quad c=\E W_t^{-1},\quad
+ r_t=\eps_t/\sqrt{cW_t},\\
+ \lambda_h=c^{-1}\E\frac{\eps_{t-h}^2}{\sqrt{W_t W_{t-h}}},\qquad
+ \kappa_{\alpha,\nu}=\sum_{h\ge1}P_h\lambda_h/h .
+\end{gathered}\]
+\begin{thm}[Local response]\label{local}
+Let $d_{a,t}=N^{-1/2}g_a(t/N)$, where the $g_a$ are bounded and piecewise continuous with finitely many pieces on compact intervals. For a fixed finite collection of windows and both parities,
+\[\begin{gathered}
+ \sqrt N(\mH_{ip}-1/2)\ \Longrightarrow\
+ \kappa_{\alpha,\nu}\int_{\tau_i}^{\tau_i+1}g_{a_i}(x)\dd x +s Z_{ip} .
+\end{gathered}\]
+The centered Gaussian vector $Z$ has covariance (9). All fixed joint polynomial moments converge for exact minimizers.
+\end{thm}
+\subt{Proof, step 1. Uniform expansion.}
+Write $\eta=N^{-1/2}$ and $g_t=g(t/N)$. On compact subintervals of $|d|<1/2$, the coefficients and their first two derivatives are square summable uniformly, by the product formula and the bound $C j^{d_{\max}-1}(1+\log^2 j)$ for $j\ge1$. Gaussian moments give, in every fixed $L^p$ uniformly in $t$,
+\[\begin{gathered}
+ X_t/\sqrt{v(t/N)}=\eps_t+\eta U_t+O_{L^p}(\eta^2),
+ \\ U_t=g_t\sum_{j\ge1}\eps_{t-j}/j .
+\end{gathered}\]
+Any fixed number $m$ of consecutive observations has Gaussian covariance with a uniform positive lower eigenvalue for large $N$. Indeed the corresponding causal triangular innovation matrix converges, after removal of deterministic scales, to the identity. Earlier independent innovations add a positive semidefinite matrix. Lower bounding $V_t$ by its first $m$ terms and choosing $m$ sufficiently large thus gives any required fixed inverse moment.
+
+Divide $Y$ by $\sqrt c$, a constant that leaves the fit unchanged. Since $\sum j w_j<\infty$, replacing $v((t-j)/N)/v(t/N)$ by one inside the history costs $O_{L^p}(N^{-1})$. Taylor expansion with inverse moments at both endpoints yields
+\[\begin{gathered}
+ Y_t/\sqrt c=r_t+\eta T_t+O_{L^p}(\eta^2),\\
+ T_t=\frac{U_t}{\sqrt{cW_t}}-
+ \frac{\eps_t\sum_{j\ge1}w_j\eps_{t-j}U_{t-j}}{\sqrt c\,W_t^{3/2}} .
+\end{gathered}\]
+For $h\ge1$, conditioning on the past removes all terms with a single current innovation. Symmetry of the individual white innovations then gives
+\[\begin{gathered}
+ \E[T_t r_{t-h}]=g_t\lambda_h/h,\qquad
+ \E[r_t T_{t-h}]=0 .
+\end{gathered}\]
+Only $\eps_{t-h}$ survives in $U_t$ and remains coupled to $W_t$.
+
+\subt{Step 2. Transfer of the quadratic score.}
+Use the weights $a_k=a_{pk}$ of Section~III and set
+\[\begin{gathered}
+ M(s,t)=N^{-1}\sum_{B_p} a_k\cos(2\pi k(s-t)/N).
+\end{gathered}\]
+The diagonal vanishes, $\norm M_F=O(N^{-1/2})$ and $\norm M_{\op}=O(\log N/N)$. Thus the change in the scaled score is $2T\T M r+o_{L^p}(1)$. Indeed the quadratic and remainder terms are bounded in $L^p$ by $O(\log N/\sqrt N)$ using the operator norm and the $O_{L^p}(\sqrt N)$ vector norms. For any deterministic matrix $B$, the common-sign argument of Theorem~4, or the even moments of a Rademacher sum row by row, gives $\norm{Br}_{L^p(\ell^2)}\le C_p\norm B_F$.
+
+Truncate each history and each linear filter after $m$ lags, denoting the resulting variables by $r^{[m]},T^{[m]}$. Their marginal $L^p$ errors tend uniformly to zero as $m$ grows by square summability, geometric weighting and inverse moments. Moreover $r-r^{[m]}$ changes sign at its own time under independent time signs. Thus the same row bound for this difference has constant $o_m(1)$. Cauchy--Schwarz now makes the error in $T\T Mr$ uniformly $o_m(1)$ in $L^p$.
+
+For fixed large $m$, the truncated centered variables depend on intervals of length at most $2m+1$. The variance of the truncated bilinear form is $O_m(\norm M_F^2)$. In the covariance of two products, an isolated endpoint has zero expectation. The covariance also vanishes if the two original products depend on disjoint innovation sets. The remaining configurations either have all four endpoints within $6m$ or match both endpoints across pairs within $2m$, in either order. For each ordered pair only $O_m(1)$ partner pairs remain. Use $2|M_{ij}M_{kl}|\le M_{ij}^2+M_{kl}^2$ and bounded fourth moments. Taking $N$ first proves concentration about the mean.
+
+\subt{Step 3. Mean, fit and moments.}
+Number the window locally from $0$ to $N-1$ and denote its first global index by $t_i$. With $P_{h,N}=2\sum a_k\cos(2\pi kh/N)$ the mean of the leading term $2T\T M r$ is
+\begin{equation}\label{finitejoint}
+ \sum_{h=1}^{N-1}\frac{P_{h,N}\lambda_h}{h}
+ \left(\frac1N\sum_{t=h}^{N-1}g_{t_i+t}\right).
+\end{equation}
+As $N$ increases, $P_{h,N}\to P_h$ for each fixed $h$. By discrete Parseval, $\sum_{h=1}^{N-1} P_{h,N}^2=2N\sum a_k^2=O(1)$. Since $\lambda_h$ is bounded, the tail beyond $H$ is $O(H^{-1/2})$ uniformly. This proves the claimed shift. For constant $g=1$, (\ref{finitejoint}) gives the exact derivative at zero of the expected unscaled linear score with respect to a constant order $d$, for constant input variance.
+
+The argument for each gradient coordinate is identical. For Hessian averages and the third absolute design moments the perturbation costs $O_{L^p}(\log^3 N/\sqrt N)$ by the operator bound on their matrices. Thus the normalized Hessian still tends to $G$. Convexity and the integrated gradient equation in the article give the fit expansion. The fixed-gain theorem there applies to the white reference $r$. Slutsky's theorem completes joint convergence.
+
+For clarity, the moment argument also transfers. The scaled gradient has bounded moments of each fixed order by the preceding estimates. The event that the Hessian at zero loses a fixed lower bound still has probability $O_A(N^{-A})$ for each $A$, by the white bound and Markov's inequality at arbitrarily high orders on the perturbation. Conditioning on all innovations preceding the last window observation, its current innovation enters with nonzero coefficient $\sqrt{v(t/N)/(cV_t)}$. Projecting a normalized DFT on the phase of this observation yields $\Pr(I_k/c\le x)\le C\sqrt{Nx}$ since $\E\sqrt{V_t}$ is bounded. The mean objective at zero is bounded by Parseval and bounded marginal moments. Thus the global logarithmic bound and the local curvature argument of Theorem~4 apply unchanged. \hfill$\square$
+\subt{An extra short-memory perturbation.}
+If the input expansion in step 1 additionally contains $\eta b_t\eps_{t-1}$ with bounded deterministic $b_t$, the additional mean contribution to the first coordinate in (\ref{finitejoint}) vanishes exactly since $P_{1,N}=0$. This cancellation is first order around white noise. It does not cover a fixed AR coefficient.
+\subt{Computing the derivative.}
+For $r=1-\alpha$ define $\mathcal L(s)=\prod_{j\ge1}(1+2sw_j)^{-1/2}$. Then $c=\int_0^\infty\mathcal L(s)\dd s$. By $W_t=\sum_{j=1}^h w_j\eps_{t-j}^2+r^h W_{t-h}$ and Tonelli's theorem,
+\[\begin{gathered}
+ \lambda_h=\frac{1}{\pi c}\iint_{\R_+^2}
+ \frac{\mathcal L(v+r^h u)\prod_{j=1}^h(1+2uw_j)^{-1/2}}
+ {\sqrt{uv}\,(1+2uw_h)}\,\dd u\,\dd v .
+\end{gathered}\]
+The extra denominator factor comes from $\eps_{t-h}^2$. Keeping only the latest $h-1$ squares in $W_t$ gives independence from $(\eps_{t-h},W_{t-h})$ with geometric error by inverse moments. Hence $\lambda_\infty=(\E W_t^{-1/2})^2/c$ and
+\[\begin{gathered}
+ \kappa_{\alpha,\nu}=\lambda_\infty+
+ \sum_{h\ge1}P_h(\lambda_h-\lambda_\infty)/h .
+\end{gathered}\]
+After squaring the integration variables and mapping each half-line by $(1+x)/(1-x)$, Gauss--Legendre orders 48 and 96 give the same five decimals at $(\alpha,\nu)=(0.04,0.2)$. Extending the correction from 200 to 600 lags changes the result by less than $10^{-6}$. The paired check (Section~VIII) uses circulant embedding, 1200 warm-up samples and parity-averaged central differences with denominator $4/\sqrt N$.

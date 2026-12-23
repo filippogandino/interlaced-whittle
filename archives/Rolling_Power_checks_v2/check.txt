@@ -1,0 +1,10 @@
+J, direction, mode error, variance error 1 1 2.220446049250313e-16 5.773159728050814e-15
+J, direction, mode error, variance error 1 -1 2.220446049250313e-16 5.051514762044462e-15
+max absolute MC deviation 0.025608589278401928
+J, direction, mode error, variance error 5 1 2.220446049250313e-16 1.1102230246251565e-15
+J, direction, mode error, variance error 5 -1 2.220446049250313e-16 1.1336417915508434e-14
+max absolute MC deviation 0.018497573628411382
+J, direction, mode error, variance error 50 1 4.440892098500626e-16 1.7942244912028116e-14
+J, direction, mode error, variance error 50 -1 4.440892098500626e-16 1.8693234487459146e-14
+max absolute MC deviation 0.012401069358440986
+Rows validated 2244

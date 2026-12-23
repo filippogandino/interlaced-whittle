@@ -1,0 +1,57 @@
+{
+  "alpha": 0.04,
+  "assets": [
+    "BNBUSDT",
+    "BTCUSDT",
+    "ETHUSDT",
+    "QQQ_CFD",
+    "SOLUSDT",
+    "SPY_CFD",
+    "USO_CFD",
+    "VXX_CFD",
+    "XAUUSD"
+  ],
+  "code": {
+    "base.py": "2d6178feaa0ba9c1900e4e603ad95a1d639eb7e073f5c439faaff0bad412216e",
+    "run.py": "9d13cd2a41df897f11873520a1a3cec386fe61f6249df9ea733abd0242b0b943"
+  },
+  "common_windows": [
+    385,
+    383,
+    380,
+    383,
+    379,
+    340
+  ],
+  "prices": {
+    "anno26.csv": "987364c36cd5e622c390d86e618602aa25b228876f9207bdbed730994cbd4955",
+    "storico.csv": "ce1db408b2ebb217b7ccb19d82d7fd0c56932457384d927d778536e24ee0e4e6"
+  },
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seed": 20261222080,
+  "shape": [
+    4,
+    36
+  ],
+  "test": false,
+  "total": 24000,
+  "variants": [
+    "10000_2000",
+    "10000_4000",
+    "20000_8000",
+    "controllo_EXP080"
+  ],
+  "versions": [
+    "2.3.5",
+    "1.16.3",
+    "2.3.3"
+  ],
+  "windows": [
+    435,
+    433,
+    430,
+    433,
+    429,
+    390
+  ]
+}

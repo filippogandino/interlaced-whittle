@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software and the associated manuscript."
+title: "Error Covariance of Interlaced Whittle Estimates in Overlapping Windows"
+type: software
+authors:
+  - family-names: Gandino
+    given-names: Filippo
+  - family-names: Ferrero
+    given-names: Renato
+version: 1.0.0

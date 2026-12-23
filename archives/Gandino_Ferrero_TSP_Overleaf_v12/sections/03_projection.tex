@@ -1,0 +1,29 @@
+\section{A half-period identity for the fitted estimates}\label{sec:III}
+Assume independent centered real Gaussian vectors over time, with covariance matrix $C(t/N)$, bounded and piecewise continuous on the observation range, with marginal variances bounded away from zero. The number of pieces is finite. Put $v_i=\int_0^1 C_{a_i a_i}(\tau_i+x)\dd x$. Its discrete counterpart $v_{i,N}=N^{-1}\sum_{t=0}^{N-1} C_{a_i a_i}((s_i+t)/N)$ tends to $v_i$ by Riemann integration. On $[0,1)$ define
+\[\unmath{
+ f_{ij}(x)=\frac{C_{a_i a_j}(\tau_i+x)}{\sqrt{v_i v_j}}\,
+ \ind\{0\le \tau_i+x-\tau_j<1\},\\ Tf(x)=f((x+1/2)\bmod 1).
+}\]
+We set $f_{ij}$ to zero outside the overlap. Its Fourier coefficients are $\widehat f(r)=\int_0^1 f(x)e^{-2\pi\iim rx}\dd x$. Define weights, extended by zero off $B_p$, and a deterministic reference scale
+\[\unmath{
+ a_{pk}=m_p^{-1}e_1\T G_p^{-1}z_{pk},\\
+ \sigma_p^2=\sum_k a_{pk}^2=(G_p^{-1})_{11}/m_p,\quad w_{pk}=a_{pk}/\sigma_p .
+}\]
+\begin{thm}[Parity projection]\label{profile}
+The vector $(\widehat H_{ip}-1/2)/\sigma_p$ converges in law to a centered Gaussian vector $Z$. With $f=f_{ij}$ its covariance is
+\begin{equation}\label{proj}\fitmath{\begin{aligned}
+ \Cov(Z_{ip},Z_{jq})
+ &=\sum_{r\equiv p-q\ (2)}|\widehat f(r)|^2
+ \\ &=\tfrac12\big(\norm{f}_2^2+(-1)^{p-q}\langle f,Tf\rangle\big).
+\end{aligned}}\end{equation}
+In particular the opposite-parity entry equals $\norm{f-Tf}_2^2/4$. It vanishes exactly when $Tf=f$ almost everywhere.
+\end{thm}
+The scale $\sigma_p$ is the white reference standard deviation. For varying variance, diagonal entries of the limit may differ from one. Theorem~\ref{mom} justifies convergence of the fitted second moments.
+
+\subt{A diagnostic example.}
+Fig.~\ref{fig:1} shows the variance profiles for coincident windows with correlation $\rho=0.9$ and common variance $1+0.8\cos(2\pi jx)$. For $j=1$ the crossed covariance is $\rho^2(0.8)^2/2$. For $j=2$ it is zero, although the two variance profiles have equal integrated squared deviation from one.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{profiles.pdf}
+\caption{Solid curves show variance and dashed curves its circular half-shift. In the right panel the two curves coincide. Shading marks the difference in the left panel.}\label{fig:1}
+\end{figure}

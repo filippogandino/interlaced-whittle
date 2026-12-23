@@ -1,0 +1,1 @@
+Proposed license: BSD-3-Clause. No license grant is made by this draft. Confirm copyright ownership and author/institution approval before adding the final LICENSE file and making the repository public.

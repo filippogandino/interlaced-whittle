@@ -1,0 +1,31 @@
+\section{The fixed-band target for small fixed memory}\label{sec:XVII}
+The scaling exponent of partial sums is not the population objective minimized in the experiment. Keep the stationary assumptions of Section~\ref{sec:XVI} and write $F_d^Y$ for the output spectrum divided by the constant $c$ of Section~\ref{sec:XV}.
+
+\begin{thm}[Population target]\label{target}
+For all sufficiently small fixed $|d|$ and either parity, the fit converges in probability to $\beta_*(d)$, the unique minimizer of
+\[\begin{gathered}
+ Q_d(\beta)=\av\!\left[F_d^Y(u)\exp(-z(u)\T\beta)\right]
+\end{gathered}\]
+on its finite domain. In particular
+\[\begin{gathered}
+ e_1\T\beta_*(d)=\kappa_{\alpha,\nu}\,d+o(|d|)\qquad (d\to0).
+\end{gathered}\]
+The neighborhood is existential. The theorem supplies no certified error bound at $d=\pm0.02$.
+\end{thm}
+\begin{IEEEproof}
+Fix $0<\delta<1/4$. For $|d|\le\delta$, the covariance formula and the uniform gamma ratio estimate give $|\Gamma(h)|\le C|d|h^{2\delta-1}$ for $h\ge1$. The first-order interpolation bound of Section~\ref{sec:XVI} with $m=\lfloor h/3\rfloor$ yields the same bound on the covariance of the truncated outputs for large $h$. The truncation error in covariance is $O(|d|(1-\alpha)^m)$ here. Indeed both full and truncated covariances vanish at $d=0$ for $h>0$, and their derivatives differ by $O((1-\alpha)^m)$ uniformly. To verify the latter, differentiate the causal series in $L^p$ as in Section~\ref{sec:XV}. In the derivative of $Y$, replace the sums defining $V$ and $\partial_d V$ by their first $m$ terms. The two tails are $O_{L^p}((1-\alpha)^m)$, and the same bound follows for the derivative error by inverse moments. Cauchy--Schwarz gives the covariance derivative assertion.
+
+At each fixed $h\ge1$ the derivative of $R(h)/c$ at zero is $\lambda_h/h$ by Section~\ref{sec:XV}. The variance derivative is zero by symmetry of individual innovations in the differentiated expression. The square-summable envelope for $R(h)/d$, with finite initial lags handled separately, proves in $L^2$ by Parseval that
+\[\begin{gathered}
+ F_d^Y=1+2d\sum_{h\ge1}(\lambda_h/h)\cos(2\pi h u)+o(|d|).
+\end{gathered}\]
+In particular the density exists, since the covariance sequence is square summable and Fourier coefficients determine the spectral measure. On a sufficiently small closed ball about zero the exponential weight and its first three derivatives have uniformly bounded $L^2$ norms, by $|z_1(u)|\le C+2|\log u|$. Thus $Q_d$ converges in twice continuously differentiable norm there to $Q_0$, whose gradient vanishes and whose Hessian equals $G$ at zero. Boundary separation yields an interior minimum for small $|d|$. Strict convexity follows because the density is positive on a set of positive measure and no nonzero linear combination of the analytic centered regressors vanishes there. Convexity gives global uniqueness. Expanding the gradient equation yields the stated derivative by the definition of $P_h$.
+
+To prove sample convergence, first restrict the frequencies to $[\epsilon,\nu]$ for fixed $\epsilon>0$, using the actual upper grid endpoint if it differs from $\nu$. For bounded weights, approximate the centered output in $L^2$ by its conditional expectation on the latest $m$ innovations, including the current one. The approximation converges by the martingale convergence theorem. Unitary Parseval and Cauchy--Schwarz bound the expected absolute change in any such weighted average by a constant times the marginal $L^2$ error, uniformly in $N$. The spectra converge in $L^1$ by the same Cauchy--Schwarz bound for cross spectra, or by applying it to spectral measures. For fixed $m$ the process is finitely dependent, with finite fourth moments. Its expected periodogram converges uniformly to its trigonometric-polynomial spectrum. The variance of the weighted average is $O_m(N^{-1})$ by the paired-endpoint argument of Section~\ref{sec:XV}, since the squared matrix norm is $O(N^{-1})$. Both parity grids have the same Riemann limit. Centering the design on the grid introduces an overall multiplier tending to one uniformly on the ball.
+
+The omitted low frequencies can be controlled directly. If $J_k=I(k)/c$, then $\E J_k$ is the Fej\'er mean of $F_d^Y$ at $k/N$. Its coefficients are supported on $|h|<N$ and have magnitude at most $|R(h)|/c$. At most two coefficients enter each residue modulo $N$. Discrete Parseval therefore gives
+\[\begin{gathered}
+ N^{-1}\sum_{k=0}^{N-1}|\E J_k|^2\le 2\sum_{h\in\mathbb Z}|R(h)/c|^2 .
+\end{gathered}\]
+Cauchy--Schwarz bounds the expected low-frequency contribution by a constant times the square root of the grid average of the squared weight envelope on $(0,\epsilon)$. This tends to zero as $\epsilon\downarrow0$ after taking a limit superior in $N$. The same bounds hold for the derivative envelope, giving uniform convergence in probability of the criterion on the ball by a finite net. Interior separation and convexity prove consistency.
+\end{IEEEproof}

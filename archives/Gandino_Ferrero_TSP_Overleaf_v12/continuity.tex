@@ -1,0 +1,14 @@
+% Both entry points compile independently. Verify offsets when editing main.tex.
+\newcommand{\continuecounts}{%
+  \setcounter{section}{14}\setcounter{equation}{12}%
+  \setcounter{thm}{4}\setcounter{cor}{1}%
+  \setcounter{figure}{2}\setcounter{table}{6}}
+\newcommand{\checkcount}[2]{\ifnum\value{#1}=#2\relax\else
+  \PackageError{TSP}{Check #1 numbering in continuity.tex}{Update the offsets and cross-document references.}\fi}
+\newcommand{\checkmaincounts}{%
+  \checkcount{section}{14}\checkcount{equation}{12}%
+  \checkcount{thm}{4}\checkcount{cor}{1}%
+  \checkcount{figure}{2}\checkcount{table}{6}}
+\AtBeginDocument{\typeout{TSP layout: column=\the\columnwidth, text height=\the\textheight}}
+\newcommand{\HoskingRef}{21}
+\newcommand{\PriceRef}{22}

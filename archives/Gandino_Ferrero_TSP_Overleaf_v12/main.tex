@@ -1,0 +1,40 @@
+\documentclass[10pt,journal]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\input{macros}
+\input{continuity}
+\AtEndDocument{\checkmaincounts}
+\begin{document}
+\title{Error Covariance of Interlaced Whittle Estimates in Overlapping Windows}
+\author{Filippo~Gandino and Renato~Ferrero%
+\thanks{The authors are with the Department of Control and Computer Engineering, Politecnico di Torino, Corso Duca degli Abruzzi 24, 10129 Torino, Italy (e-mail: filippo.gandino@polito.it, renato.ferrero@polito.it).}}
+\maketitle
+\begin{abstract}
+Shared innovations can correlate rolling estimates of a constant memory exponent. We derive the error covariance of profiled Whittle fits on alternating Fourier bins. For temporally independent Gaussian vectors, the limiting opposite-parity covariance in white reference units equals one quarter of the squared distance between the normalized cross-covariance profile and its half-period shift. A correctly specified stationary fractional model preserves the white-noise overlap kernel. With a smooth deterministic scale, causal volatility normalization adds a fourth-order correction that cancels in the contrast between parity pairings. We establish moment convergence and quantify the response to local fractional changes. In simulations at innovation correlations of 0.90 and 0.99, interlacing after normalization reduces the average absolute correlation under constant memory from 0.887 to 0.123. Observed power changes little for concordant shifts but falls from 1.000 to 0.858 for discordant shifts. Tests with independently varying memory demonstrate the sensitivity of calibration to the null model.
+\end{abstract}
+\begin{IEEEkeywords}
+Whittle estimation, long memory, spectral estimation, overlapping windows, volatility normalization.
+\end{IEEEkeywords}
+\input{sections/01_introduction}
+\input{sections/02_design}
+\input{sections/03_projection}
+\input{sections/04_proof}
+\input{sections/05_overlap}
+\input{sections/06_fractional}
+\input{sections/07_ewma}
+\input{sections/08_moments}
+\input{sections/08b_joint}
+\input{sections/08c_power}
+\input{sections/09_numerics}
+\input{sections/09b_benchmarks}
+\input{sections/10_scope}
+\input{sections/11_conclusion}
+\section*{Data and code availability}
+The input series remain with Binance Vision and Dukascopy. Section~\ref{sec:XII} specifies the fields and alignment. The accompanying source package contains algebra checks, figure code, and simulation code and panel scores for Tables~\ref{tab:3} and~\ref{tab:rho}. It excludes market records.
+\section*{Acknowledgment}
+OpenAI ChatGPT and Codex assisted in drafting and revising the abstract, all manuscript sections and the technical supplement, developing derivations and proof arguments, locating related literature, and generating simulation, analysis and plotting code used in the numerical sections and figures.
+\IEEEtriggeratref{12}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\end{document}

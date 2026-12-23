@@ -1,0 +1,27 @@
+\section{Overlapping windows and the reported correlation}\label{sec:V}
+For constant covariance, write $\rho$ for the channel correlation, $u=|\tau_i-\tau_j|$ and $L=(1-u)_+$. The common support is an interval of length $L$. Its intersection with its half-shift has length $(2L-1)_+$. Equation~(\ref{proj}) becomes
+\begin{equation}\label{overlap}\fitmath{
+ \Cov(Z_{ip},Z_{jq})=\rho^2 K_{pq}(u),\\
+ K_{\ne}(u)=\tfrac12\min(u,L),\qquad K_{=}(u)=L-K_{\ne}(u).
+}\end{equation}
+The crossed covariance peaks at half a window (Fig.~\ref{fig:2}). The same-channel marginal uses $\rho=1$. Both kernels vanish at and beyond one full window.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{overlap.pdf}
+\caption{Factors multiplying $\rho^2$ for opposite (solid) and equal (dashed) parities. The limits coincide for $u\ge 1/2$. Dots evaluate (\ref{finite}) for $N=9999$, bins 5 through 2000 and a 200-sample stride. At the first step the exact factor is 0.008981 and the limiting approximation is 0.010001.}\label{fig:2}
+\end{figure}
+
+\subt{Centering.}
+For $M\ge2$ fixed starts $j\delta$ with $\delta>0$, let $U,V$ collect the limiting even-channel-one and odd-channel-two estimates. With $P=I_M-\ind\ind\T/M$,
+\begin{equation}\label{cent}\fitmath{
+ \E\frac{U\T P V}{M-1}
+ =-\frac{2\rho^2}{M(M-1)}\sum_{h=1}^{M-1}(M-h)K_{\ne}(h\delta).
+}\end{equation}
+This follows by subtracting the covariance of the sample means from the zero contemporaneous covariance. For $M=400$ and $\delta=200/9999$, (\ref{cent}) is $-0.029368\rho^2$. Substituting finite score covariances gives $-0.028698\rho^2$. The numerical comparison fixes the stride \emph{fraction} in the limit.
+
+\subt{Pearson statistic.}
+With zero if undefined, set $r(U,V)=U\T PV/\sqrt{(U\T PU)(V\T PV)}$. The crossed statistic converges to
+\[\unmath{
+ R=\tfrac12\{r(Z_{1,0},Z_{2,1})+r(Z_{1,1},Z_{2,0})\},
+}\]
+where each vector is indexed by the same starts. Consecutive differences have positive variance by (\ref{overlap}), so the denominators are positive almost surely. Continuous mapping gives convergence in law and boundedness gives convergence of expectations. Parity symmetry makes $\E R=\E r(U,V)$. At $\rho=0.9$, 200,000 draws from the joint Gaussian limit for the full statistic give $-0.04089$ (Monte Carlo SE 0.00049, Table~\ref{tab:2}), versus $-0.02379$ in (\ref{cent}). Quantiles of one correlation cannot be transferred to their average without the full joint law.

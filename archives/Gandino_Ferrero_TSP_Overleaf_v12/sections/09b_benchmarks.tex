@@ -1,0 +1,129 @@
+\section{Distinguishing estimation error from detection power}\label{sec:XI}
+We varied the correlation $\rho$ of the Gaussian innovations from 0 to 0.99. Each panel contained 48 independent segments of 9999 returns after a warm-up of 1024 samples. We balanced the initial sign of an AR coefficient of magnitude 0.10 and reversed it at a random location in half the segments. We reused the same underlying draws across methods, disturbance models and values of $\rho$. Even at $\rho=0$, the channels shared the AR schedule and, where present, volatility and jumps.
+
+\subt{Panel design.}
+We used circulant embedding to generate fractional Gaussian noise with constant $H=0.50$ (C), balanced allocation of all four ordered pairs of $0.48,0.52$ (B), concordant states ($+$), or discordant states ($-$). B forces zero sample label correlation, unlike independent permutations. The disturbance models were Gaussian driving noise alone, common lognormal volatility, and the same volatility with common jumps. Before autoregression, the scale was $\exp(v_t-0.25)$ with $v_t=0.98v_{t-1}+0.5\sqrt{1-0.98^2}\eta_t$ and independent standard normal $\eta_t$. Jumps had probability 0.0005 per sample and standard deviation 8. The stationary variance of $v_t$ here is 0.25, compared with $0.01/(1-0.98^2)$ in the rolling power design. The gain was 0.04.
+
+\subt{Matched calibration.}
+For each method, preprocessing choice, $\rho$ and disturbance model, we used 99 panels under C to calibrate separate upper and lower 5\% rank tests. On 100 held-out panels we measured false positive rates (FPR) under C and power against concordant (upper) and discordant (lower) states. Each rejection requires passing the fifth most extreme calibration score in the relevant direction. We averaged absolute correlations over all 199 panels and weighted cells equally.
+
+\begin{table}[!t]
+\caption{Matched preprocessing at $\rho=0.90,0.99$. Mean absolute correlations under C and B and rejection rates calibrated under C.}\label{tab:3}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Mean $|R|$} & \multicolumn{2}{c}{Upper} & \multicolumn{2}{c}{Lower}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Estimator & C & B & FPR & Power & FPR & Power\\
+\midrule
+% start panel_methods
+\multicolumn{7}{@{}l}{\emph{Raw returns}}\\
+Full Whittle & .891 & .527 & .073 & .605 & .048 & 1.000\\
+Interlaced Whittle & .266 & .202 & .045 & .643 & .042 & .852\\
+Local Whittle & .891 & .716 & .055 & .195 & .052 & .998\\
+Wavelet log & .895 & .643 & .050 & .285 & .043 & 1.000\\
+Wavelet Whittle & .912 & .545 & .037 & .555 & .035 & 1.000\\
+Linear DFA & .914 & .545 & .082 & .622 & .022 & 1.000\\
+Variogram & .924 & .460 & .068 & .818 & .018 & 1.000\\
+Moving average & .893 & .656 & .040 & .280 & .048 & 1.000\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Causal EWMA}}\\
+Full Whittle & .887 & .448 & .047 & .753 & .052 & 1.000\\
+Interlaced Whittle & .123 & .096 & .047 & .760 & .068 & .858\\
+Local Whittle & .889 & .673 & .040 & .187 & .018 & 1.000\\
+Wavelet log & .894 & .612 & .027 & .275 & .028 & 1.000\\
+Wavelet Whittle & .916 & .495 & .032 & .670 & .025 & 1.000\\
+Linear DFA & .917 & .502 & .030 & .623 & .047 & 1.000\\
+Variogram & .929 & .403 & .040 & .892 & .028 & 1.000\\
+Moving average & .892 & .619 & .050 & .308 & .027 & 1.000\\
+% end panel_methods
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subt{Matched preprocessing.}
+Table~\ref{tab:3} compares eight estimators on the same six high-correlation cells. Full and interlaced Whittle use bins 5--2000. For a single estimate per channel we correlate the two trajectories directly. Local Whittle uses the first 250 positive bins. Wavelets use a four-tap Daubechies filter at levels 3--8, linear detrended fluctuation analysis (DFA) uses selected scales 10--500, and the variogram uses dyadic lags 2--64. The backward moving average uses 18 log-spaced scales from 10 to 500. As a separate control, fitted GARCH(1,1) normalization before the moving average gave mean $|R|$ of 0.891 under C and 0.613 under B, upper FPR 0.025 and power 0.288.
+
+With EWMA, interlacing reduced mean $|R|$ under C by 0.764 (paired 95\% interval 0.755--0.774). Without interlacing, EWMA alone reduced it by only 0.005. The normalized variogram had the highest upper power, exceeding normalized interlaced Whittle by 13.2 percentage points (interval 1.2 to 26.3), yet its mean $|R|$ under C was 0.929. A matched cutoff can accommodate a large null correlation.
+
+\begin{table}[!t]
+\caption{Full (F) and interlaced (I) Whittle after EWMA. Each row averages three disturbance models. FPR and both power columns use C for calibration.}\label{tab:rho}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Mean $|R|$, C}&\multicolumn{2}{c}{Upper FPR}&\multicolumn{2}{c}{Power $+$}&\multicolumn{2}{c}{Power $-$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+$\rho$ & F & I & F & I & F & I & F & I\\
+\midrule
+% start panel_rho
+0.00 & .110 & .083 & .083 & .037 & .987 & .940 & .983 & .943\\
+0.25 & .123 & .084 & .110 & .037 & .983 & .923 & 1.000 & .933\\
+0.50 & .242 & .088 & .097 & .027 & .970 & .887 & 1.000 & .950\\
+0.75 & .541 & .101 & .073 & .030 & .890 & .833 & 1.000 & .930\\
+0.90 & .795 & .116 & .040 & .040 & .770 & .773 & 1.000 & .883\\
+0.99 & .978 & .129 & .053 & .053 & .737 & .747 & 1.000 & .833\\
+% end panel_rho
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subt{Dependence on innovation correlation.}
+Table~\ref{tab:rho} extends the same design to four lower correlations. The final two rows use the panels of Table~\ref{tab:3}. At $\rho\leq 0.50$, interlacing reduced upper power by 4.7--8.3 percentage points. The full grid also rejected more often under C, so this comparison does not isolate efficiency at equal realized size. At $\rho=0.75$, mean $|R|$ under C fell from 0.541 to 0.101 while upper power fell from 0.890 to 0.833.
+
+Averaged over $\rho=0.90,0.99$, the upper power difference (interlaced minus full) was 0.7 percentage points (interval $-12.8$ to $18.7$). The interval is too wide to establish equivalence. Power against discordant states fell by 14.2 points (interval for the reduction 7.2 to 22.3). Thus even where interlacing removed most of the null correlation, the cost depended on the direction of the alternative.
+
+\subt{Uncertainty in the panel comparisons.}
+For each of 2000 bootstrap draws we sampled 99 calibration indices and 100 evaluation indices with replacement within their respective sets. We reused each index vector across all methods, correlations and disturbance models, recomputed the two cutoffs and formed differences after averaging over cells. For mean absolute correlations we pooled the resampled sets in their original proportions. The reported limits are pointwise 2.5th and 97.5th percentiles. They include calibration variability but do not adjust for multiple comparisons. Tail cutoffs based on 99 panels can vary appreciably across draws.
+
+\subt{Limits of calibration transfer.}
+We used 199 calibration and 200 evaluation panels in each of 12 scenarios at reference correlation 0.99. These covered Gaussian noise, shared lognormal volatility at three persistence values, GARCH, EGARCH, common Student scaling, periodic modulation, shared and separate jumps, asynchronous AR reversals and changing innovation correlation. With matched calibration under C, normalization raised average upper power from 0.509 to 0.756 and average upper null rejection from 0.037 to 0.041. When the lognormal cutoff at persistence 0.98 was transferred to a common Student scale with five degrees of freedom, the normalized statistic rejected in 49 of 200 panels in the \emph{lower} tail and one of 200 in the upper tail. This is a separate stress test of each direction. The maximum over memory profiles does not protect against a change of nuisance distribution.
+
+\subt{Continuous records.}
+At length 120000 and stride 200 we used a fixed split of 199 calibration and 200 test records per scenario. For 9999 and 19999 returns (upper bins 2000 and 4000), mean upper power was 0.315 and 0.213, with null rates 0.030 and 0.035. Longer windows also smooth the 10000-sample regimes. Comparison with Table~\ref{tab:3} cannot isolate overlap.
+
+\section{An exploratory application to minute returns}\label{sec:XII}
+We used one-minute spot closes for BTC, ETH, BNB and SOL against USDT from Binance Vision and Dukascopy bid--ask close midpoints for SPY, QQQ, USO and VXX contracts for difference and XAU/USD. We intersected observed bar-start timestamps across all nine series, retaining weekdays from 09:30 to 16:00 New York time (end excluded), with no price imputation. We analyzed calendar years separately (2026 through November 30), used split-adjusted VXX prices, zeroed log returns spanning gaps longer than one minute and discarded 1200 initial returns per year for warm-up. Interlaced Whittle fits on bins 5--2000 used 9999 returns at stride 200. This gave 435, 433, 430, 433, 429 and 390 starts. The statistic in Table~\ref{tab:4} averages signed crossed correlations within a group of pairs and then gives each year equal weight.
+
+We required a positive trade count for Binance bars and both quote sides for Dukascopy. Asset class and provider are confounded. Quote construction can affect group comparisons.
+
+We recomputed every pair for 3999 draws of independent minute signs shared across channels. This preserves contemporaneous products and EWMA histories. Including the observation in each upper rank gives resolution $1/4000$. Invariance under these sign changes is stronger than constant memory.
+
+\begin{table}[!t]
+\caption{Mean signed correlations and upper randomization probabilities with causal normalization}\label{tab:4}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Group & Pairs & Raw $R$ & EWMA $R$ & $p$ & Holm $p$\\
+\midrule
+Crypto & 6 & .289 & .034 & .284 & .852\\
+Mixed & 20 & .072 & .013 & .376 & .852\\
+Other & 10 & .069 & .013 & .398 & .852\\
+\bottomrule
+\end{tabular}
+\end{table}
+Holm adjustment covers the three normalized means. None is significant at 5\%. Limited power precludes inferring absence of common changes. Raw results are descriptive.
+
+\subt{Sensitivity to bandwidth and window length.}
+Matching end times on the same randomizations for 10000 and 20000 prices (one fewer return) drops 50 short windows per year from Table~\ref{tab:4}, leaving 385, 383, 380, 383, 379 and 340 starts. The lower bin remains 5, so doubling the window also lowers the minimum physical frequency. The full-grid control reproduced all 864000 normalized pair correlations in the earlier computation.
+
+\begin{table}[!t]
+\caption{Crypto pairs at matched ends. Upper tests for the mean and two-sided tests for the annual slope use separate Holm families}\label{tab:5}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Prices & Last bin & Mean $R$ & Holm $p$ & Slope/year & Holm $p$\\
+\midrule
+10000 & 2000 & .0094 & 1.000 & $-.1477$ & .013\\
+10000 & 4000 & .1608 & .146 & $-.0560$ & 1.000\\
+20000 & 8000 & .1275 & .548 & $-.0777$ & 1.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of the nine group means (three groups by three designs) survived adjustment. The largest crypto mean gave an unadjusted upper probability of 0.01625. Widening the band at fixed length raised the mean by 0.1514, with adjusted $p=0.200$ across nine paired group contrasts. Among the 54 annual group tests, only the 2021 crypto mean for the longer window survived adjustment ($R=0.661$, adjusted $p=0.027$).
+
+We also fitted an ordinary least-squares slope to the six annual values, counting absolute slopes at least as large in each randomization. This family of 27 exploratory tests comprised slopes, ranges and standard deviations for three groups and three designs. All six crypto pairs had negative slopes in each design. Only the narrow-band group slope survived correction ($p=0.00050$ before adjustment). The range ranked first ($p=0.00025$), so the second-ranked slope has Holm probability $26(0.00050)=0.013$. Its sign persisted on omitting each year in turn. No paired difference in crypto slopes survived adjustment over nine slope contrasts (minimum adjusted $p=0.248$). Significance in one design alone does not establish a difference between designs. These tests assess sign invariance under the specified randomization and cannot identify a change in latent memory. The adjustments do not account for earlier exploration of the same records.

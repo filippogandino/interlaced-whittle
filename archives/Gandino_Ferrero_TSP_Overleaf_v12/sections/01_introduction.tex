@@ -1,0 +1,27 @@
+\section{Introduction}\label{sec:I}
+Carbone, Castelli and Stanley \cite{carbone} used detrending moving averages to track the Hurst exponent in minute returns. Dependence between local Hurst estimates has been used to study contagion across markets \cite{horta}. Shared innovations couple the errors even at constant memory, and overlapping windows reuse observations. We derive the joint errors of profiled Whittle fits on alternating Fourier bins under deterministic modulation, stationary fractional filtering and causal normalization.
+\subsection{Related work}
+
+\subt{Scaling estimates.}
+Information-theoretic clustering reveals scaling in numerical encodings of the human pangenome minigraph \cite{minigraph} and Kullback--Leibler cluster entropy quantifies scaling in chromosomes \cite{chromosome}. Our question concerns the covariance of two spectral estimates.
+
+\subt{Frequency selection.}
+The short-memory regressor is a cosine after removal of the intercept. The model is a first-order fractional exponential (FEXP) spectrum \cite{fexp}. Frequency selection to reduce dependence is also established. Fa\"y et al.\ \cite{fay} discuss spacing pooled tapered ordinates. Subba Rao \cite{orth} uses products of transforms at shifted frequencies to construct orthogonal samples, including for a Whittle score. The present statistic fits two parameters separately to each grid of ordinary powers and correlates fitted trajectories across channels.
+
+\subt{Closest comparison.}
+McElroy and Politis \cite{skip} construct skip samples of DFT ordinates. In their January 2024 manuscript, Theorem 4.1 and the discussion of (19) treat stationary spectral means with bounded weights of bounded variation. For $T$ observations their $O(T^{-1})$ covariance becomes $O(b/T)$ after scaling each estimate by $\sqrt b$. This vanishes for small subsamples. Here $m_p/N\to\nu/2>0$. Such a bound would leave the limiting covariance undetermined.
+
+\subt{Modulation and overlap.}
+Cross-frequency dependence as a diagnostic of nonstationarity is central in \cite{dwivedi,jentsch}. Modulated processes and their likelihoods are developed in \cite{mod}. Johnson and Long \cite{johnson} already derive laws of Gaussian power estimates allowing multiple bins and overlapping segments. Arteche and Martins \cite{arteche} fit a time-varying memory function using local Whittle criteria. Their Remark 1 distinguishes the distribution theorem for non-overlapping blocks from the overlapping case. We calculate error covariance at each displacement. Leon et al.\ \cite{leon} use a multivariate Whittle approach for multifractal analysis. 
+
+\subt{Why the parity mask matters.}
+Dahlhaus and Polonik \cite{dp}, Theorem 2.4, give a joint Gaussian limit for empirical spectral processes indexed by fixed functions with bounded suprema and variation norms. On any interior band where the rescaled score stays away from zero, its alternating-bin restriction has variation of order $N$ when extended by zero to the other grid. A fixed smooth weight would lose precisely the oscillation that selects the half-period shift. The logarithmic regressor introduces a separate endpoint issue.
+
+\subt{Dependence between memory estimates.}
+Nielsen and Shimotsu \cite{ns} obtain a joint exact local Whittle limit with covariance $\frac14 D^{-1}(G\circ G)D^{-1}$ in their notation, where $D$ contains the diagonal of their long-run matrix $G$. Squared normalized dependence on a shared grid thus has a direct precedent. Our result concerns the change with parity, displacement and modulation.
+
+\subt{Fourth moments.}
+Theorem~\ref{fraction} uses a driving-noise approximation related to the weighted-periodogram results of Giraitis and Koul \cite{gk}. Its role here is to preserve the same driver across shifted windows and channels. Fourth-order contributions to Whittle covariance are established \cite{kp}. For a stationary sign-symmetric residual sequence in Section~\ref{sec:VII}, at $h>0$ the joint cumulant of $r_{a,0},r_{b,0},r_{a,h},r_{b,h}$ equals $\gamma_{ab}(h)$ because all cross-time pair covariances vanish. Equation~(\ref{gain}) evaluates this contribution for the interlaced scores. It is common to both parity pairings, including at nonzero displacement.
+
+\subt{Proposed contribution.}
+We quantify how parity and displacement affect fitted error covariances and justify moment convergence. We compare full and interlaced fits across six innovation correlations and evaluate eight estimators with and without causal normalization. The supplement extends the scaling question for pointwise transformations \cite{dg} to an infinite lagged denominator and studies calibration over several nulls \cite{dufour}.

@@ -1,0 +1,76 @@
+\section{Calibration and simulation design}\label{sec:XIX}
+\subt{Gaussian benchmark.}
+With $W=10000$, $S=2000$ use $N=W-1$, $M=1+\lfloor(T-W)/S\rfloor$ and $\delta=S/W$, ignoring the one-sample difference in the limiting kernels and profile averages. The gain is 0.04, $\nu=0.2$, $s=2.4270141$ and $\kappa=0.9688622$. For innovation correlation 0.99 we used $\mu=0.9897783$, $C=-0.0140433$ and $D=-0.0139084$ from 96 stationary runs of $2^{17}$ retained observations with lags through 1024. We simulate Gaussian moving sums in 100 independent batches of 199 calibration and 200 test records. Balanced signs on 10000-sample blocks give $\Delta=0.02$ under concordance.
+
+\subt{Direct fits.}
+We take bins 5--2000 after 1024 warm-up samples and apply the lagged EWMA before fitting. Under constant memory the driving pair is white Gaussian with correlation 0.99. Under concordance, two fractional Gaussian noise banks at $H=0.48$ and $0.52$ use the same underlying innovations through circulant embedding. A shared, balanced random permutation selects a bank every 10000 samples. In all scenarios a common AR coefficient alternates between $\pm0.1$ every 15000 observations with random initial sign and phase. Before the AR filter, the volatility scenario multiplies both inputs by $\exp(v_t-0.01/(1-0.98^2))$, where $v_t=0.98v_{t-1}+0.1\eta_t$ with independent standard normal innovations. Jumps add a shared $N(0,8^2)$ shock with probability 0.0005 per sample. These models extend beyond Theorem~\ref{local}.
+
+\subt{Matched nulls.}
+C fixes $H=0.5$. I independently permutes the balanced blocks in each channel. S also shifts the second profile circularly by 5000 samples. Only the profiles are independent. Shared disturbances and innovation correlation persist. For $T=360000,600000,960000$ the three nulls and concordance share 399 replicate indices per scenario, independent across indices and paired by seed across lengths.
+\subt{Interpretation in the local experiment.}
+For different deterministic profiles let $h_X=Pg_X$, $h_Y=Pg_Y$, $e_a=h_a\T h_a/M$ and $c=h_X\T h_Y/M$. The covariance and two variances entering each Pearson coefficient change by $A^2(c,e_X,e_Y)$ apart from random terms of order $O_P(A/\sqrt M)$ for bounded profiles at fixed relative stride. Differentiating $u/\sqrt{vw}$ at $(D,v,v)$ thus gives the local deterministic contribution
+\[\begin{gathered}
+  \frac{A^2}{v}\left(c-\frac{r_0}{2}(e_X+e_Y)\right).
+\end{gathered}\]
+In the setting of Theorem~\ref{long}, multiplying by $\sqrt M$ gives the limiting shift when the three summaries converge and $\sqrt M A^2$ has a finite limit. For independent balanced profiles the vectors $h_X,h_Y$ have zero expectation. By independence,
+\[\begin{gathered}
+ \E c=0,\qquad \E c^2=\tr(\Cov(h_X)\Cov(h_Y))/M^2.
+\end{gathered}\]
+A finite realization can have nonzero $c$. The denominator contribution can also persist. The expansion alone does not determine the upper tail of the fitted statistic.
+
+\begin{table}[!t]
+\caption{Direct upper power and simultaneous lower limits by calibration rule, in percent}\label{tab:power}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Power}&\multicolumn{2}{c}{Lower limit}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$T/1000$ & Scenario & $q_C$ & $q_*$ & $q_C$ & $q_*$\\
+\midrule
+360 & Base & 72.21 & 71.62 & --- & ---\\
+ & Volatility & 62.69 & 62.24 & --- & ---\\
+ & With jumps & 64.02 & 63.79 & --- & ---\\
+ & Mean & 66.31 & 65.88 & --- & ---\\
+\midrule
+600 & Base & 94.99 & 91.45 & 89.9 & 82.82\\
+ & Volatility & 87.15 & 86.36 & 80.1 & 79.80\\
+ & With jumps & 82.87 & 82.53 & 73.6 & 74.18\\
+ & Mean & 88.34 & 86.78 & 82.6 & 80.87\\
+\midrule
+960 & Base & 99.11 & 99.05 & 95.3 & 95.41\\
+ & Volatility & 95.68 & 95.68 & 91.3 & 91.34\\
+ & With jumps & 95.01 & 94.96 & 89.6 & 89.68\\
+ & Mean & 96.60 & 96.57 & 93.3 & 93.27\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subt{A cutoff for the three specified nulls.}
+For a common set of 199 calibration indices, let $q_j$ be the 190th smallest value of $R$ under null $j\in\{C,I,S\}$. Define $q_*=\max(q_C,q_I,q_S)$. For any one of these nulls,
+\[\begin{gathered}
+ \Pr_j(R>q_*)\leq\Pr_j(R>q_j)=10/200
+\end{gathered}\]
+under exchangeability and continuity for the matched model. The inequality holds pointwise. Equality for the matched rank averages over calibration and test draws under the same nuisance law. No independence across nulls is needed.
+\subt{Exact averaging over splits.}
+For test value $y_i$, exclude index $i$ and group the other 398 indices by their three indicators of $R_j\ge y_i$ under C, I and S. Write $n_b$ for the size of group $b\in\{0,1\}^3$. Under $q_*$ the fraction of calibration sets rejecting is
+\[\begin{gathered}
+  \binom{398}{199}^{-1}
+  \sum_{\substack{\sum_b k_b=199\\\sum_b k_b b\le(9,9,9)}}
+  \prod_b \binom{n_b}{k_b}.
+\end{gathered}\]
+Dynamic programming counts these common sets under three componentwise inequalities, preserving dependence across cutoffs. 
+
+For C alone, let $K_i$ count exceedances among the other indices. The rejection fraction is
+\[
+  \Pr\{\operatorname{Hypergeom}(398,K_i,199)\le9\}.
+\] We average over test indices, with equal scenario weights for means. Reusing paths adds no independent records. At $T=120000$ we used 399 indices for the C comparison only. Its three powers were 0.427, 0.356 and 0.352. For $T=600000$ and $960000$, a fixed 199/200 split gave mean C false positive rates of 0.062 and 0.075, respectively.
+
+
+
+\subt{Uncertainty.}
+Tables~III and~IV use a fixed split and paired bootstrap. For Table~\ref{tab:power} we recompute integrated estimates deleting one common index across lengths and scenarios. With jackknife SE $s_p$ the lower limit is
+\[\begin{gathered}
+ \operatorname{logit}^{-1}\left(\operatorname{logit}(p)-
+ z_{1-0.05/8}\frac{s_p}{p(1-p)}\right).
+\end{gathered}\]
+Simultaneous coverage is approximately 95\% separately for each rule across the two longer lengths, three scenarios and their mean. At $600000$, the C cutoff rejected 6.93\% under I in the base case (pointwise logit interval 4.80--9.90\%, $s_p=0.01283$). The maximum cutoff reduced this to 4.61\%. Its mean power cost was 1.56 percentage points (paired SE 1.00), falling to 0.035 points (SE 0.051) at $960000$. No claim extends to arbitrary profile laws.

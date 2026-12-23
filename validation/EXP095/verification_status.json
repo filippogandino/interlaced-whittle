@@ -1,0 +1,7 @@
+{
+  "script": "verifica.py",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 2.838,
+  "directory": "EXP095"
+}

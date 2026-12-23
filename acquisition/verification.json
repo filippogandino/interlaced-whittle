@@ -1,0 +1,16 @@
+{
+  "source": "author terminal output, 2026-12-23",
+  "split_rows": [
+    29605,
+    212507,
+    347190
+  ],
+  "historical_sha256": "ce1db408b2ebb217b7ccb19d82d7fd0c56932457384d927d778536e24ee0e4e6",
+  "2026_sha256": "987364c36cd5e622c390d86e618602aa25b228876f9207bdbed730994cbd4955",
+  "matches_EXP080_and_EXP084": true,
+  "fresh_files": {
+    "identical": 385,
+    "different": 0,
+    "unmatched": 0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "script": "check_experiments.py",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 5.793,
+  "directory": "Gandino_Ferrero_TSP_Overleaf_v12",
+  "arguments": [
+    "criptovalute",
+    "Controllo_nulli_indipendenti_v2.zip"
+  ],
+  "paths_anonymized": true
+}

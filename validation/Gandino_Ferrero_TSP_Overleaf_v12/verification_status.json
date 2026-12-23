@@ -1,0 +1,7 @@
+{
+  "script": "audit.py",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 4.294,
+  "directory": "Gandino_Ferrero_TSP_Overleaf_v12"
+}

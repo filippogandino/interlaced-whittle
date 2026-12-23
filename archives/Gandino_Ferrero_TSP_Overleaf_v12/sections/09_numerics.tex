@@ -1,0 +1,59 @@
+\section{Numerical checks of the derivations}\label{sec:X}
+For Gaussian pairs with $\rho=0.9$, Table~\ref{tab:1} averages both crossed covariances in $\sigma_p$ units over 24,000 independent pairs per row. Related rows reuse draws. We use profiled Newton fits of (\ref{fit}) on bins 5--819 at $N=4095$. Parentheses give Monte Carlo standard errors.
+
+\begin{table}[!t]
+\caption{Crossed covariance of fitted errors and of their linear approximations}\label{tab:1}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model, shift & Raw & Adjusted (SE) & Finite & Limit\\
+\midrule
+White, aligned & $-0.0060$ & $-0.0010\ (0.0011)$ & 0 & 0\\
+One cycle, aligned & 0.2509 & $0.2534\ (0.0014)$ & 0.2536 & 0.2592\\
+Two cycles, aligned & $-0.0078$ & $-0.0028\ (0.0016)$ & 0 & 0\\
+One cycle, EWMA & $-0.0171$ & $-0.0121\ (0.0017)$ & --- & $-0.0124^*$\\
+\midrule
+Fractional, aligned & $-0.0024$ & $0.0023\ (0.0011)$ & 0.0019 & 0\\
+Fractional, 2047 & 0.1927 & $0.1935\ (0.0011)$ & 0.1948 & 0.2025\\
+\bottomrule
+\end{tabular}\par\smallskip
+{\footnotesize $^*$Numerical estimate of the fixed-gain coefficient. The last row uses the limiting displacement $1/2$. The finite column uses the exact integer displacement.}
+\end{table}
+
+\subt{Variance reduction.}
+For fit outputs $X,Y$ and paired linear controls $A,B$ we report
+\[\unmath{
+ \widehat{\Cov}(X,Y)-\widehat{\Cov}(A,B)+\Cov(A,B).
+}\] Use (\ref{finite}) or the fractional calculation below for the control covariance. For EWMA the unmodulated innovation control has zero crossed covariance. We divide the sample deviation of paired differences of centered products by the square root of the replication count. These errors quantify simulation precision. The white result is consistent with independence.
+
+\subt{Fractional check.}
+We take $d=0.3$, $q=0$ in both channels. The unit-variance autocovariance obeys $c_0=1$, $c_h/c_{h-1}=(h-1+d)/(h-d)$ \cite{hosking}. A circulant embedding of size $4N$ has minimum eigenvalue 0.5012. Subsegments therefore have the desired Toeplitz covariance. For the finite score, form the block $C_{st}=\rho c_{|s-t-\Delta|}$ for displacement $\Delta$. With $F$ the unitary DFT, sum the squared moduli of $FCF^*$ and $FCF\T$, divide entrywise by the marginal spectral products and contract against the score weights. The spectral density for unit variance is $A^2\Gamma(1-d)^2/\Gamma(1-2d)$.
+
+The finite score explains most of the 0.009 gap between the shifted fit and its limit.
+
+\subt{Fixed-gain coefficients.}
+Use $\alpha=0.04$ and $\nu=0.2$. For the one-cycle model the simulation discards 1200 initial samples of the causal recursion. To evaluate (\ref{gain}) separately, we used 96 independent stationary-innovation runs of $2^{17}$ retained observations each after the same warm-up. Integrating the logarithmic term analytically and the smooth remainder by cosine quadrature gives $4\sum_{h=1}^{1024}B_h^2=0.498450$ (infinite sum 0.5). The original midpoint transform on $2^{17}$ points gave 0.498489. Reweighting the same runs changed both corrections by less than $2\cdot10^{-6}$ and left the displayed digits unchanged. We obtain
+\[\unmath{
+ \widehat\mu_{12}=0.89810,\quad
+ \widehat D_{12}=-0.01238,\quad
+ \widehat D_{11}=-0.01404 .
+}\]
+The across-run SE for $\widehat D_{12}$ is 0.000065. Truncating at 64 lags gives $-0.01236$. These diagnostics do not bound warm-up, integration or truncation errors.
+
+\subt{Complete rolling statistic.}
+For Section~\ref{sec:V}, we simulated 200,000 joint draws using the four independent modes derived in Section~XVIII. We applied Cholesky factors and inverted the orthogonal contrasts. For white inputs set $\mu_{12}=\rho$ and both corrections to zero.
+\begin{table}[!t]
+\caption{Distribution of the mean of the two crossed Pearson correlations}\label{tab:2}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Limit model & Mean & SE & 5th pct. & 95th pct.\\
+\midrule
+White & $-0.04089$ & 0.00049 & $-0.3974$ & 0.3243\\
+EWMA, plug-in & $-0.05276$ & 0.00049 & $-0.4066$ & 0.3121\\
+\bottomrule
+\end{tabular}
+\end{table}
+These quantiles are model-specific. Table~\ref{tab:2} conditions on the fitted correction coefficients.

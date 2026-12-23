@@ -1,0 +1,7 @@
+Maximum enumeration error 0.0
+Coincident-null reduction 8.326672684688674e-17 9.71445146547012e-17
+Delete 0 error 2.7755575615628914e-17
+Delete 198 error 2.7755575615628914e-17
+Delete 199 error 2.7755575615628914e-17
+Delete 398 error 2.7755575615628914e-17
+Legacy allocations reproduced. Maximum absolute difference vs exact integration 0.0006777343498429733

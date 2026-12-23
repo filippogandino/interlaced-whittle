@@ -1,0 +1,2 @@
+Maximum error 4.884981308350689e-15
+2160 tassi verificati, 72 potenze confermate rispetto a EXP-093

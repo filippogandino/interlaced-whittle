@@ -1,0 +1,22 @@
+\subsection{Local fractional alternatives under fixed-gain normalization}
+Theorems~5--7 in the supplement connect fractional filtering with the fixed-gain calculation. Generate the input at time $t$ by applying the causal filter $(1-L)^{-d_{a,t}}$ to channel $a$ of the white innovation vector and multiplying by $\sqrt{v_a(t/N)}$. Here $L$ denotes the backshift only in the filter expression. The order $d_{a,t}=g_a(t/N)/\sqrt N$ uses a bounded piecewise continuous profile evaluated at the output time. Apply the causal EWMA to this input. Theorem~5 gives
+\[
+ \sqrt{N}(\widehat H_{ip}-1/2)\Rightarrow
+ \kappa_{\alpha,\nu}\int_{\tau_i}^{\tau_i+1}g_{a_i}(x)\dd x+sZ_{ip},
+\]
+where $s^2=2(G^{-1})_{11}/\nu$ and $Z$ has covariance (\ref{gain}). With $W_t=\sum_{j\ge1}\alpha(1-\alpha)^{j-1}\epsilon_{t-j}^2$ for a single white channel and $U$ uniform on the fitted band,
+\[
+ \kappa_{\alpha,\nu}=\sum_{h\ge1}\frac{P_h}{h}
+ \frac{\E[\epsilon_{t-h}^2/\sqrt{W_t W_{t-h}}]}{\E[1/W_t]},
+\]
+where $P_h=2e_1\T G^{-1}\E[(x(U)-\E x(U))\cos(2\pi hU)]$. The second regressor forces $P_1=0$. The infinite sum gives 0.96886 at $\alpha=0.04$ and $\nu=0.2$ by numerical quadrature. For $N=9999$ and bins 5--2000, averaging the finite linear response (13) with $g=1$ over parities gives 0.96682, including the factor $1-h/N$. On this grid, 2048 paired Gaussian simulations with $d=\pm2/\sqrt N$ give a mean central slope of 0.96687 (SE 0.00020) after normalization and 0.99991 before it.
+
+Theorems~6 and~7 distinguish two targets for stationary Gaussian ARFIMA$(0,d,0)$ inputs \cite{hosking} at constant scale. The partial-sum exponent after normalization is $1/2+\max(d,0)$ for fixed gain, by Gaussian differentiation \cite{price} and a third-order projection. For small fixed $|d|$ the fitted order converges to a different target with derivative $\kappa_{\alpha,\nu}$ at zero.
+
+\subt{Finite horizons.}
+For $d<0$, the variance of partial sums has a positive correction of order $n^{1+2d}$ to its linear term (Section~XVI). The slope approaches $1/2$ on the log standard deviation scale, but convergence is nonuniform as $\alpha\downarrow0$. At $d=-0.3$ and $\alpha=0.1$, we generated 32768 independent paths by circulant embedding and discarded 512 initial samples. With $\widehat V(n)$ the sample variance of their length-$n$ sums, the apparent exponent
+\[
+  \frac{\log[\widehat V(4096)/\widehat V(256)]}{2\log 16}
+  =0.2941
+\]
+had paired delta-method SE 0.0019. Thus the series can still appear antipersistent over the observed scales.

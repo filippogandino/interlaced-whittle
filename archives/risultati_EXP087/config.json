@@ -1,0 +1,35 @@
+{
+  "code": {
+    "base.py": "2ddedb364ff6b18e3d9286ca688257fda0c95b44ca8a014ede9af253fb9ff2cc",
+    "run.py": "1da55b2ddf8ce75ef7863969912866f16e3db4a9fcae7add675f37b1b573f5ef"
+  },
+  "modes": [
+    "gauss",
+    "vol",
+    "garch",
+    "egarch",
+    "student5",
+    "rapida",
+    "lenta",
+    "intraday",
+    "salti",
+    "indip",
+    "asincrona",
+    "rho_mobile"
+  ],
+  "n_cal": 199,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "rho": 0.99,
+  "seed": 20261222087,
+  "shape": [
+    2,
+    4
+  ],
+  "test": false,
+  "total": 4788,
+  "versions": [
+    "2.3.5",
+    "1.16.3",
+    "2.3.3"
+  ]
+}

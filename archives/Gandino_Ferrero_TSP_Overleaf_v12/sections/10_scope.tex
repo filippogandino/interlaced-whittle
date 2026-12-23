@@ -1,0 +1,8 @@
+\section{Scope of the claims}\label{sec:XIII}
+For stationary long memory \cite{fox}, Theorem~\ref{fraction} requires a correctly specified spectrum with real even transfer. The local extension leaves open the joint law of normalized fits at fixed nonzero order, under stochastic volatility or with growing window counts and fixed sample strides as $N$ increases. These results give no distribution-free test of latent synchronization.
+
+\subt{Numerical approximation.}
+The proofs use exact minima and, for the gain models, infinite histories without floors. Simulations use finite warm-up, clipping near machine zero and a Newton tolerance. We discard the first output because the array shift wraps that entry. Transfer requires numerical errors negligible on the $N^{-1/2}$ scale, in probability for weak convergence or in $L^2$ for covariances. A fixed tolerance alone gives no such guarantee.
+
+\subt{Independent algebra checks.}
+The companion script verifies (\ref{finite}) by matrix traces in 144 cases, enumerates $2^{13}$ common sign assignments and compares fractional spectral integrals with Toeplitz forms.

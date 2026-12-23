@@ -1,0 +1,110 @@
+{
+  "code": {
+    "base.py": "2ddedb364ff6b18e3d9286ca688257fda0c95b44ca8a014ede9af253fb9ff2cc",
+    "errori_scaling_appaiati.py": "b8f09af3141510fd3f4cca2de36db03f0c812d972f48626b58ef1d139e75d415",
+    "mobile1meno1_step_multithread4.py": "400b391a37967dab2f0ed3eac739d8f157c0a869a0b2476b8d43198d87488e0d",
+    "run.py": "a5c33ddac1573ce99836b631e30ce3d6a2603312396299fd6afd4fd34985817b"
+  },
+  "conditions": [
+    [
+      0.9,
+      "gauss"
+    ],
+    [
+      0.9,
+      "vol"
+    ],
+    [
+      0.9,
+      "salti"
+    ],
+    [
+      0.99,
+      "gauss"
+    ],
+    [
+      0.99,
+      "vol"
+    ],
+    [
+      0.99,
+      "salti"
+    ]
+  ],
+  "methods": [
+    "Whittle",
+    "split",
+    "Whittle_EWMA",
+    "split_EWMA",
+    "LW250",
+    "wavelet_log",
+    "wavelet_Whittle",
+    "DFA",
+    "VAR",
+    "Hmin",
+    "Hmin_VAR",
+    "DMA2",
+    "GARCH_DMA2"
+  ],
+  "n_cal": 99,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "refs": {
+    "files": 110619,
+    "instances": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      99,
+      100,
+      100,
+      100,
+      99,
+      99,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "sha256": "d5538b19e94e7aba24b4040f71eddb524fac9a13265ae1477001ca40e9f85599"
+  },
+  "seed": 20261222086,
+  "shape": [
+    13,
+    4
+  ],
+  "test": false,
+  "total": 1194,
+  "versions": [
+    "2.3.5",
+    "1.16.3",
+    "2.3.3"
+  ]
+}
